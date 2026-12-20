@@ -164,21 +164,22 @@ test('static hygiene: zero external URLs/libs, semantic HTML5 tags, performance.
   assert.ok(app.includes('performance.now()'), 'app.js must capture performance.now()');
 });
 
-test('Cozy Light Mist palette meets WCAG 2.1 AA contrast', () => {
-  const bg = '#ECECEA';
-  const card = '#FAF9F6';
-  const well = '#F3F2EE';
-  const border = '#84857E';
-  const ink = '#2E2F2C';
-  const muted = '#5C5E58';
-  const ghost = '#656760';
-  const accent = '#3E4340';
-  const sage = '#2A7254';
-  const sageBg = '#E6F3EC';
-  const rose = '#B03A52';
-  const roseBg = '#FBECEF';
-  const honey = '#7A5612';
-  const honeyBg = '#F8F1DC';
+test('Warm Stationery Oat palette (blueberry match + caramel drift) meets WCAG 2.1 AA contrast', () => {
+  const bg = '#F3EFE9';
+  const card = '#FFFDF9';
+  const well = '#F7F3EE';
+  const border = '#867E75';
+  const ink = '#2D2A26';
+  const muted = '#5F5850';
+  const ghost = '#665E55';
+  const accent = '#3C3630';
+  const match = '#2B5294';
+  const matchBg = '#EBF2FC';
+  const drift = '#8E4B14';
+  const driftBg = '#FCF0E1';
+  const alertCol = '#5F3D7A';
+  const alertBg = '#F4EEF9';
+  const exp = '#686056';
   const pairs = [
     ['ink on bg', ink, bg, 4.5],
     ['ink on card', ink, card, 4.5],
@@ -189,11 +190,12 @@ test('Cozy Light Mist palette meets WCAG 2.1 AA contrast', () => {
     ['ghost on well', ghost, well, 4.5],
     ['ghost on card', ghost, card, 4.5],
     ['card on accent btn', card, accent, 4.5],
-    ['sage on sageBg', sage, sageBg, 4.5],
-    ['sage on card', sage, card, 4.5],
-    ['rose on roseBg', rose, roseBg, 4.5],
-    ['rose on card', rose, card, 4.5],
-    ['honey on honeyBg', honey, honeyBg, 4.5],
+    ['match on matchBg', match, matchBg, 4.5],
+    ['match on card', match, card, 4.5],
+    ['drift on driftBg', drift, driftBg, 4.5],
+    ['drift on card', drift, card, 4.5],
+    ['alert on alertBg', alertCol, alertBg, 4.5],
+    ['exp on card', exp, card, 4.5],
     ['border on bg', border, bg, 3.0],
     ['border on card', border, card, 3.0],
     ['border on well', border, well, 3.0]

@@ -2,18 +2,18 @@
 
 A zero-dependency Vanilla HTML, CSS, and JavaScript keystroke-dynamics authenticator using the High Resolution Time API (`performance.now()`). It enrolls a user's typing rhythm across 3 consecutive repetitions, verifies live attempts against a configurable tolerance slider, blocks clipboard pastes/drops, displays expected vs. actual cadence bars per key pair, and ships **both** optional bonuses (**Normalized Rhythm Mode** and **Last-5 Attempt History**).
 
-Styled as a **Cozy Light Mist** widescreen typing studio — full-width 2-column horizontal layout (`max-width: 1680px`), soft mist gray (`#ECECEA`) with subtle pure-CSS ambient floating bokeh/shapes (`prefers-reduced-motion` respected), warm ivory rounded cards (`#FAF9F6`), dashed pebble wells (`#F3F2EE` / `#84857E`), charcoal ink (`#2E2F2C`), enlarged offline-safe cute rounded typography (`Arial Rounded MT Bold` & `Century Gothic`, zero CDN fonts), cute zero-dependency **Web Audio API** typing sounds (`js/sound.js`, toggleable & muted safely), plus gentle sage unlock (`#2A7254` / `#E6F3EC`), honey expected bars (`#7A5612` / `#F8F1DC`), and rose denial (`#B03A52` / `#FBECEF`).
+Styled as a **Warm Stationery Oat** widescreen typing studio — full-width 2-column horizontal layout (`max-width: 1680px`), cozy dot-grid notebook paper (`#F3EFE9` / `#D3C9BC`) with band-free floating pastel sparkles, keycaps, and cloud shapes (`prefers-reduced-motion` respected), milk-white tactile cards (`#FFFDF9`), enlarged offline-safe rounded fonts (`Arial Rounded MT Bold` & `Century Gothic`), cute zero-dependency **Web Audio API** typing sounds (`js/sound.js`), and **zero cliché green/red**: **Cornflower Blueberry** solid cues for Match/Unlocked (`#2B5294` / `#EBF2FC`), **Toasted Caramel** dashed/striped cues for Denied/Drift (`#8E4B14` / `#FCF0E1`, colorblind-safe vs. blue), **Warm Taupe** expected bars (`#686056` / `#ECE6DE`), and **Lavender-Plum** alert stickers (`#5F3D7A` / `#F4EEF9`).
 
-![CadenceLock cozy light enrollment screen mid-typing with live ghost preview and paste-blocked banner](docs/screenshots/enroll-cozy.png)
+![CadenceLock warm stationery enrollment screen mid-typing with lavender paste-blocked banner, dot-grid background, and sound toggle](docs/screenshots/enroll-cozy.png)
 
-![CadenceLock unlocked verdict with matching sage cadence bars and Attempt History](docs/screenshots/enrolled-cadence.png)
+![CadenceLock unlocked verdict with solid cornflower blueberry cadence bars and Attempt History](docs/screenshots/enrolled-cadence.png)
 
-![CadenceLock denied verdict in Strict ms mode on a 2x slower attempt showing rose drift bars and 2 logged attempts](docs/screenshots/denied-history.png)
+![CadenceLock denied verdict in Strict ms mode showing dashed toasted caramel banner, striped drift bars, and 2 logged attempts](docs/screenshots/denied-history.png)
 
 ## Features
 - **3-Repetition Enrollment (`js/engine.js`, `js/storage.js`):** Averages inter-key flight times across 3 consecutive passphrase entries using `performance.now()` and saves the validated profile to `localStorage` (`cadencelock.v1.profile`).
 - **Strict Input Hygiene:** Blocks `paste`, `drop`, and `beforeinput` (`insertFromPaste` / `insertFromDrop`) on both enrollment and verification inputs; ignores `event.repeat`, modifier/non-printable keys, and IME composition frames; keeps timestamps synchronized across `Backspace`, `Delete`, selection deletes, and autofill resync.
-- **Live Visual Cadence Bar:** Paired hollow honey Expected bars vs. filled sage/rose Actual bars per character transition (`t→e`, `e→m`, ...).
+- **Live Visual Cadence Bar:** Paired hollow warm taupe Expected bars vs. filled blueberry (match) / diagonally striped caramel (drift) Actual bars per character transition (`t→e`, `e→m`, ...).
 - **Live Ghost Character Preview (`renderGhostPreview` in `js/app.js`):** Renders typed/mismatched/active caret characters using pure `createElement('span')` and `textContent` (zero `innerHTML`) inside the rounded typing well.
 - **Cute Web Audio Typing Sound (`js/sound.js`):** Soft pentatonic mechanical key pops, deeper space thock, gentle backspace boop, and rep/unlock/denied chimes synthesized purely via the built-in Web Audio API (zero external audio files or libraries), triggered strictly *after* `performance.now()` capture so timing accuracy is never affected. Includes a persistent `sound on` / `sound off` header toggle (`cadencelock.v1.sound`).
 - **Configurable Tolerance Slider (Live Re-score):** Adjusting the slider (`±10%` to `±80%`, default `±35%`) dynamically moves `threshold = 100 - tolerance` and immediately re-evaluates the latest attempt.
@@ -60,7 +60,7 @@ What **changes** when you drag the tolerance slider (`10%`–`80%`, default `35%
 - At `±50%` tolerance (`threshold = 50%`): `50.0 >= 50` → **`UNLOCKED`**.
 - At `±60%` tolerance (`threshold = 40%`): `50.0 >= 40` → **`UNLOCKED`**.
 
-Dragging the slider calls `updateTolerance()` → `evaluateAttempt(false)` (`js/app.js`), flipping the verdict banner and per-pair sage/rose bar coloring live without adding a duplicate entry to Attempt History.
+Dragging the slider calls `updateTolerance()` → `evaluateAttempt(false)` (`js/app.js`), flipping the verdict banner and per-pair blueberry/caramel bar coloring live without adding a duplicate entry to Attempt History.
 
 ## Running Locally & Tests
 Open `index.html` directly in any browser (works cleanly over `file://`), or serve `src/` over localhost.

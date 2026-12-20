@@ -1,21 +1,34 @@
 :root {
-  /* Light cozy palette inspired by soft mist-gray typing studios */
-  --bg: #ECECEA;
-  --card: #FAF9F6;
-  --well: #F3F2EE;
-  --divider: #DFDDD5;
-  --border-ui: #84857E;
-  --ink: #2E2F2C;
-  --muted: #5C5E58;
-  --ghost: #656760;
-  --accent: #3E4340;
-  --accent-hover: #2C302E;
-  --sage: #2A7254;
-  --sage-bg: #E6F3EC;
-  --rose: #B03A52;
-  --rose-bg: #FBECEF;
-  --honey: #7A5612;
-  --honey-bg: #F8F1DC;
+  /* Warm cozy stationery palette — zero cliché green/red! */
+  --bg: #F3EFE9;
+  --dot: #D3C9BC;
+  --card: #FFFDF9;
+  --well: #F7F3EE;
+  --divider: #E3DBD1;
+  --border-ui: #867E75;
+  --ink: #2D2A26;
+  --muted: #5F5850;
+  --ghost: #665E55;
+  --accent: #3C3630;
+  --accent-hover: #282420;
+
+  /* Accept/Match = Cozy Cornflower Blueberry (solid cues) */
+  --match: #2B5294;
+  --match-bg: #EBF2FC;
+  --match-soft: #C8D9F2;
+
+  /* Denied/Drift = Warm Toasted Caramel (dashed cues, colorblind-safe vs blue) */
+  --drift: #8E4B14;
+  --drift-bg: #FCF0E1;
+  --drift-soft: #EBC9A0;
+
+  /* Expected Reference = Calm Neutral Warm Taupe */
+  --exp: #686056;
+  --exp-bg: #ECE6DE;
+
+  /* Alert Sticker (paste/drop notice) = Soft Lavender-Plum */
+  --alert: #5F3D7A;
+  --alert-bg: #F4EEF9;
 
   /* Cute rounded local font stacks (100% offline-safe, zero CDN errors) */
   --font-display: "Arial Rounded MT Bold", ui-rounded, "Hiragino Maru Gothic ProN", "Nunito", "Fredoka", "Quicksand", "Trebuchet MS", system-ui, sans-serif;
@@ -34,7 +47,10 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.35px, transparent 1.35px);
+  background-size: 24px 24px;
+  background-position: 0 0;
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 16px;
@@ -42,7 +58,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Soft Pure-CSS Ambient Background Animation (GPU compositor only) */
+/* Cute Band-Free Stationery Background Motion (GPU compositor only) */
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -51,141 +67,141 @@ body {
   overflow: hidden;
 }
 
-.ambient-blob {
+.ambient-sparkle {
   position: absolute;
-  border-radius: 999px;
-  filter: blur(42px);
-  opacity: 0.42;
-  will-change: transform;
+  fill: rgba(255, 253, 249, 0.85);
+  stroke: rgba(134, 126, 117, 0.34);
+  stroke-width: 1.5;
+  will-change: transform, opacity;
 }
 
-.blob-sage {
-  width: 44vw;
-  height: 44vw;
-  max-width: 560px;
-  max-height: 560px;
-  top: -10vw;
-  left: -8vw;
-  background: radial-gradient(circle, rgba(169, 214, 192, 0.72) 0%, rgba(169, 214, 192, 0) 70%);
-  animation: driftA 22s ease-in-out infinite alternate;
+.sparkle-a {
+  width: 28px;
+  height: 28px;
+  top: 16%;
+  left: 52%;
+  fill: #EBF2FC;
+  stroke: rgba(43, 82, 148, 0.38);
+  animation: twinkleFloat 7.5s ease-in-out infinite alternate;
 }
 
-.blob-honey {
-  width: 40vw;
-  height: 40vw;
-  max-width: 520px;
-  max-height: 520px;
-  right: -10vw;
-  top: 8vh;
-  background: radial-gradient(circle, rgba(240, 224, 178, 0.78) 0%, rgba(240, 224, 178, 0) 72%);
-  animation: driftB 26s ease-in-out infinite alternate;
+.sparkle-b {
+  width: 22px;
+  height: 22px;
+  bottom: 18%;
+  left: 44%;
+  fill: #FCF0E1;
+  stroke: rgba(142, 75, 20, 0.36);
+  animation: twinkleFloat 9s ease-in-out infinite alternate-reverse;
 }
 
-.blob-rose {
-  width: 38vw;
-  height: 38vw;
-  max-width: 480px;
-  max-height: 480px;
-  bottom: -12vw;
-  left: 24vw;
-  background: radial-gradient(circle, rgba(242, 206, 214, 0.72) 0%, rgba(242, 206, 214, 0) 72%);
-  animation: driftC 29s ease-in-out infinite alternate;
-}
-
-.blob-cloud {
-  width: 34vw;
-  height: 34vw;
-  max-width: 420px;
-  max-height: 420px;
-  bottom: 4vh;
-  right: 6vw;
-  background: radial-gradient(circle, rgba(255, 254, 250, 0.85) 0%, rgba(255, 254, 250, 0) 72%);
-  animation: driftA 24s ease-in-out infinite alternate-reverse;
+.sparkle-c {
+  width: 20px;
+  height: 20px;
+  bottom: 24%;
+  right: 8%;
+  fill: #F4EEF9;
+  stroke: rgba(95, 61, 122, 0.36);
+  animation: twinkleFloat 8.2s ease-in-out infinite alternate;
 }
 
 .ambient-shape {
   position: absolute;
-  border: 2px solid rgba(132, 133, 126, 0.22);
-  background: rgba(250, 249, 246, 0.35);
+  border: 2px solid rgba(134, 126, 117, 0.24);
   will-change: transform, opacity;
 }
 
-.shape-pill-a {
-  width: 58px;
-  height: 28px;
+.shape-cloud-a {
+  width: 66px;
+  height: 30px;
   border-radius: 999px;
-  top: 15%;
-  right: 12%;
-  animation: bobFloatA 11s ease-in-out infinite alternate;
+  top: 84%;
+  left: 6%;
+  background: rgba(235, 242, 252, 0.72);
+  border-color: rgba(43, 82, 148, 0.22);
+  animation: bobFloatA 12s ease-in-out infinite alternate;
 }
 
-.shape-pill-b {
+.shape-keycap-a {
   width: 44px;
   height: 44px;
-  border-radius: 15px;
-  bottom: 18%;
-  left: 6%;
-  transform: rotate(12deg);
+  border-radius: 14px;
+  bottom: 10%;
+  left: 24%;
+  background: rgba(252, 240, 225, 0.75);
+  border-color: rgba(142, 75, 20, 0.24);
   animation: bobFloatB 14s ease-in-out infinite alternate;
+}
+
+.shape-keycap-b {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  top: 12%;
+  right: 31%;
+  background: rgba(244, 238, 249, 0.78);
+  border-color: rgba(95, 61, 122, 0.22);
+  animation: bobFloatA 11s ease-in-out infinite alternate-reverse;
 }
 
 .shape-dot-a {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  border-color: rgba(42, 114, 84, 0.26);
-  background: rgba(230, 243, 236, 0.55);
-  top: 62%;
-  left: 44%;
-  animation: bobFloatA 9s ease-in-out infinite alternate-reverse;
+  top: 70%;
+  right: 38%;
+  background: rgba(235, 242, 252, 0.9);
+  border-color: rgba(43, 82, 148, 0.34);
+  animation: bobFloatB 9.5s ease-in-out infinite alternate;
 }
 
 .shape-dot-b {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
-  border-color: rgba(176, 58, 82, 0.24);
-  background: rgba(251, 236, 239, 0.5);
-  top: 24%;
-  left: 38%;
-  animation: bobFloatB 12s ease-in-out infinite alternate-reverse;
+  bottom: 32%;
+  left: 2%;
+  background: rgba(252, 240, 225, 0.92);
+  border-color: rgba(142, 75, 20, 0.32);
+  animation: bobFloatA 10s ease-in-out infinite alternate;
+}
+
+.shape-dot-c {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  bottom: 8%;
+  right: 34%;
+  background: rgba(244, 238, 249, 0.9);
+  border-color: rgba(95, 61, 122, 0.3);
+  animation: bobFloatB 11.5s ease-in-out infinite alternate-reverse;
 }
 
 .shape-ring-a {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
   border-style: dashed;
-  border-color: rgba(122, 86, 18, 0.22);
-  background: transparent;
-  bottom: 12%;
+  border-color: rgba(104, 96, 86, 0.32);
+  background: rgba(255, 253, 249, 0.4);
+  bottom: 11%;
   right: 18%;
-  animation: slowSpin 32s linear infinite;
+  animation: slowSpin 30s linear infinite;
 }
 
-@keyframes driftA {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
-}
-
-@keyframes driftB {
-  0% { transform: translate3d(0, 0, 0) scale(1.02); }
-  100% { transform: translate3d(-5vw, 6vh, 0) scale(0.95); }
-}
-
-@keyframes driftC {
-  0% { transform: translate3d(0, 0, 0) scale(0.96); }
-  100% { transform: translate3d(4vw, -5vh, 0) scale(1.08); }
+@keyframes twinkleFloat {
+  0% { transform: translate3d(0, 0, 0) scale(0.86) rotate(-8deg); opacity: 0.55; }
+  100% { transform: translate3d(4px, -12px, 0) scale(1.1) rotate(10deg); opacity: 0.95; }
 }
 
 @keyframes bobFloatA {
-  0% { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: 0.65; }
-  100% { transform: translate3d(12px, -22px, 0) rotate(8deg); opacity: 0.95; }
+  0% { transform: translate3d(0, 0, 0) rotate(-5deg); opacity: 0.72; }
+  100% { transform: translate3d(10px, -18px, 0) rotate(7deg); opacity: 0.96; }
 }
 
 @keyframes bobFloatB {
-  0% { transform: translate3d(0, 0, 0) rotate(12deg); opacity: 0.6; }
-  100% { transform: translate3d(-14px, 18px, 0) rotate(-8deg); opacity: 0.9; }
+  0% { transform: translate3d(0, 0, 0) rotate(10deg); opacity: 0.68; }
+  100% { transform: translate3d(-12px, 14px, 0) rotate(-7deg); opacity: 0.96; }
 }
 
 @keyframes slowSpin {
@@ -202,7 +218,7 @@ body {
   white-space: nowrap;
 }
 
-/* Widescreen Horizontal Shell (fills desktop without awkward side gaps) */
+/* Widescreen Horizontal Shell */
 .cozy-shell {
   position: relative;
   z-index: 1;
@@ -284,10 +300,10 @@ body {
   position: absolute;
   left: 50%;
   bottom: 1px;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
-  background: var(--sage);
+  background: var(--match);
   transform: translateX(-50%);
 }
 
@@ -318,10 +334,10 @@ body {
 }
 
 .status-pill.is-enrolled {
-  background: var(--sage-bg);
+  background: var(--match-bg);
   border-style: solid;
-  border-color: var(--sage);
-  color: var(--sage);
+  border-color: var(--match);
+  color: var(--match);
 }
 
 .ghost-pill {
@@ -340,6 +356,7 @@ body {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(134, 126, 117, 0.14);
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
@@ -370,9 +387,9 @@ body {
 }
 
 .sound-pill[aria-pressed="true"] {
-  border-color: var(--sage);
-  background: var(--sage-bg);
-  color: var(--sage);
+  border-color: var(--match);
+  background: var(--match-bg);
+  color: var(--match);
 }
 
 .sound-pill[aria-pressed="true"] .sound-mute-x {
@@ -387,16 +404,17 @@ body {
   display: none;
 }
 
-/* Inline Alert Banner */
+/* Soft Lavender Sticker Alert Banner */
 .alert-banner {
   padding: 12px 18px;
-  background: var(--honey-bg);
-  border: 1.5px dashed var(--honey);
+  background: var(--alert-bg);
+  border: 1.5px dashed var(--alert);
   border-radius: 18px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--honey);
+  color: var(--alert);
   text-align: center;
+  box-shadow: 0 2px 0 rgba(95, 61, 122, 0.12);
 }
 
 .alert-banner[hidden] {
@@ -494,13 +512,14 @@ body {
   background: var(--card);
   border-color: var(--border-ui);
   color: var(--ink);
+  box-shadow: 0 2px 0 rgba(134, 126, 117, 0.14);
 }
 
 .cozy-slider {
   flex: 1;
   min-width: 110px;
   height: 22px;
-  accent-color: var(--accent);
+  accent-color: var(--match);
   cursor: pointer;
 }
 
@@ -545,18 +564,18 @@ body {
 }
 
 .rep-step.is-active {
-  border-color: var(--ink);
+  border-color: var(--accent);
   background: var(--accent);
   color: var(--card);
 }
 
 .rep-step.is-done {
-  border-color: var(--sage);
-  background: var(--sage-bg);
-  color: var(--sage);
+  border-color: var(--match);
+  background: var(--match-bg);
+  color: var(--match);
 }
 
-/* Soft Cloud-Cream Rounded Cards */
+/* Tactile Warm Milk-White Stationery Cards */
 .soft-card {
   background: var(--card);
   border: 1.5px solid var(--border-ui);
@@ -565,6 +584,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  box-shadow: 0 3px 0 rgba(134, 126, 117, 0.14);
 }
 
 .typing-card {
@@ -605,7 +625,7 @@ body {
 .progress-bar {
   width: 0%;
   height: 100%;
-  background: var(--sage);
+  background: var(--match);
   border-radius: 999px;
   transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -708,13 +728,13 @@ body {
 }
 
 .ghost-ch.is-typed {
-  color: var(--sage);
-  background: var(--sage-bg);
+  color: var(--match);
+  background: var(--match-bg);
 }
 
 .ghost-ch.is-wrong {
-  color: var(--rose);
-  background: var(--rose-bg);
+  color: var(--drift);
+  background: var(--drift-bg);
 }
 
 .ghost-ch.is-caret {
@@ -777,6 +797,7 @@ body {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(60, 54, 48, 0.16);
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 
@@ -805,7 +826,7 @@ body {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: var(--sage);
+  color: var(--match);
   text-align: center;
   min-height: 20px;
 }
@@ -822,7 +843,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Soft Verdict Pill Banner */
+/* Soft Editorial Verdict Banner (Blueberry solid vs Caramel dashed) */
 .verdict-card {
   display: flex;
   align-items: center;
@@ -832,16 +853,19 @@ body {
   background: var(--card);
   border: 1.5px solid var(--border-ui);
   border-radius: 24px;
+  box-shadow: 0 3px 0 rgba(134, 126, 117, 0.14);
 }
 
 .verdict-card.is-unlocked {
-  background: var(--sage-bg);
-  border-color: var(--sage);
+  background: var(--match-bg);
+  border: 2px solid var(--match);
+  box-shadow: 0 3px 0 rgba(43, 82, 148, 0.14);
 }
 
 .verdict-card.is-denied {
-  background: var(--rose-bg);
-  border-color: var(--rose);
+  background: var(--drift-bg);
+  border: 2px dashed var(--drift);
+  box-shadow: 0 3px 0 rgba(142, 75, 20, 0.14);
 }
 
 .verdict-copy {
@@ -860,12 +884,12 @@ body {
 
 .verdict-card.is-unlocked .verdict-tag,
 .verdict-card.is-unlocked .verdict-score {
-  color: var(--sage);
+  color: var(--match);
 }
 
 .verdict-card.is-denied .verdict-tag,
 .verdict-card.is-denied .verdict-score {
-  color: var(--rose);
+  color: var(--drift);
 }
 
 .verdict-detail {
@@ -929,16 +953,18 @@ body {
 }
 
 .swatch-exp {
-  border: 1.5px solid var(--honey);
-  background: var(--honey-bg);
+  border: 1.5px solid var(--exp);
+  background: var(--exp-bg);
 }
 
 .swatch-hit {
-  background: var(--sage);
+  background: var(--match);
 }
 
 .swatch-miss {
-  background: var(--rose);
+  background: var(--drift);
+  border: 1px solid var(--drift);
+  opacity: 0.92;
 }
 
 .cadence-list,
@@ -978,8 +1004,8 @@ body {
 .bar-expected {
   height: 8px;
   border-radius: 999px;
-  border: 1.5px solid var(--honey);
-  background: var(--honey-bg);
+  border: 1.5px solid var(--exp);
+  background: var(--exp-bg);
   transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -990,11 +1016,17 @@ body {
 }
 
 .bar-actual.is-hit {
-  background: var(--sage);
+  background: var(--match);
 }
 
 .bar-actual.is-miss {
-  background: var(--rose);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--drift),
+    var(--drift) 6px,
+    #B0682B 6px,
+    #B0682B 11px
+  );
 }
 
 .cadence-ms {
@@ -1028,24 +1060,24 @@ body {
 }
 
 .history-row.is-pass {
-  background: var(--sage-bg);
-  border-color: var(--sage);
+  background: var(--match-bg);
+  border: 1.5px solid var(--match);
 }
 
 .history-row.is-pass .hist-verdict {
   font-family: var(--font-display);
-  color: var(--sage);
+  color: var(--match);
   font-weight: 700;
 }
 
 .history-row.is-fail {
-  background: var(--rose-bg);
-  border-color: var(--rose);
+  background: var(--drift-bg);
+  border: 1.5px dashed var(--drift);
 }
 
 .history-row.is-fail .hist-verdict {
   font-family: var(--font-display);
-  color: var(--rose);
+  color: var(--drift);
   font-weight: 700;
 }
 
