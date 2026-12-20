@@ -3,91 +3,127 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PixelReplay — 16×16 Riso Print Studio</title>
+    <title>PixelReplay — 16×16 Craftroom Pixel Studio</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23162925'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23FF7A63'/%3E%3Crect x='12' y='4' width='8' height='8' fill='%23F0BE45'/%3E%3Crect x='4' y='12' width='8' height='8' fill='%2366B3FF'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23F4EFE3'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='9' fill='%23FFFFFF' stroke='%237D8590' stroke-width='1.5'/%3E%3Crect x='5' y='5' width='8' height='8' rx='2' fill='%237AA6E8'/%3E%3Crect x='15' y='5' width='8' height='8' rx='2' fill='%23F4BA6A'/%3E%3Crect x='5' y='15' width='8' height='8' rx='2' fill='%23C9A3E8'/%3E%3Crect x='15' y='15' width='8' height='8' rx='2' fill='%23F2A082'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Cute pure-CSS/inline-SVG moving background diagrams (zero external files, zero canvas board) -->
+    <div class="ambient-bg" aria-hidden="true">
+      <svg class="cute-diagram diag-pencil" viewBox="0 0 72 34">
+        <rect x="6" y="10" width="44" height="14" rx="4" fill="#F9DB9B" stroke="#8A6520" stroke-width="2" />
+        <rect x="4" y="10" width="11" height="14" rx="4" fill="#F5C3D4" stroke="#8A5268" stroke-width="2" />
+        <rect x="14" y="10" width="6" height="14" fill="#DDE5EF" stroke="#7D8590" stroke-width="1.8" />
+        <path d="M50 10l16 7-16 7Z" fill="#FFF3E0" stroke="#8A6520" stroke-width="2" stroke-linejoin="round" />
+        <path d="M60.5 14.6L66 17l-5.5 2.4Z" fill="#565E6B" />
+      </svg>
+
+      <svg class="cute-diagram diag-brush" viewBox="0 0 64 40">
+        <path d="M10 30c6-2 10-8 14-12l10 10c-4 4-10 8-12 10-5 2-14-3-12-8Z" fill="#B8D4F8" stroke="#315A9C" stroke-width="2" stroke-linejoin="round" />
+        <rect x="27" y="14" width="10" height="11" rx="3" transform="rotate(-45 32 19.5)" fill="#E9EEF5" stroke="#6E7887" stroke-width="2" />
+        <path d="M35 12c6-6 14-10 18-6s0 12-6 18Z" fill="#F5C3A2" stroke="#9C4620" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+
+      <svg class="cute-diagram diag-sparkle-a" viewBox="0 0 28 28">
+        <path d="M14 2c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12 6.2-.9 11.1-5.8 12-12Z" />
+      </svg>
+
+      <svg class="cute-diagram diag-sparkle-b" viewBox="0 0 28 28">
+        <path d="M14 2c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12 6.2-.9 11.1-5.8 12-12Z" />
+      </svg>
+
+      <svg class="cute-diagram diag-palette" viewBox="0 0 58 44">
+        <path d="M29 4C14 4 4 13 4 24c0 9 7 16 17 16 5 0 7-4 6-7-1-3 2-6 6-6h8c8 0 13-5 13-11C54 9 43 4 29 4Z" fill="#FFFDF9" stroke="#6B428C" stroke-width="2" />
+        <circle cx="17" cy="20" r="4" fill="#F4B7A0" />
+        <circle cx="27" cy="13" r="4" fill="#F9DB9B" />
+        <circle cx="39" cy="15" r="4" fill="#C4DCF8" />
+        <circle cx="17" cy="31" r="4" fill="#DFCEF2" />
+      </svg>
+
+      <svg class="cute-diagram diag-ring" viewBox="0 0 42 42">
+        <circle cx="21" cy="21" r="16" fill="none" stroke="#7D8590" stroke-width="2" stroke-dasharray="5 5" />
+      </svg>
+    </div>
+
     <div class="studio-shell">
       <header class="studio-header">
         <div class="brand-wrap">
-          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="24" height="24" fill="#101F1C" stroke="#688A81" stroke-width="1" />
-            <rect x="4" y="4" width="8" height="8" fill="#FF7A63" />
-            <rect x="12" y="4" width="8" height="8" fill="#F0BE45" />
-            <rect x="4" y="12" width="8" height="8" fill="#66B3FF" />
-            <rect x="12" y="12" width="8" height="8" fill="#F4EFE3" />
+          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="9" fill="#FFFFFF" stroke="#7D8590" stroke-width="1.5" />
+            <rect x="5" y="5" width="8" height="8" rx="2.2" fill="#7AA6E8" />
+            <rect x="15" y="5" width="8" height="8" rx="2.2" fill="#F4BA6A" />
+            <rect x="5" y="15" width="8" height="8" rx="2.2" fill="#C9A3E8" />
+            <rect x="15" y="15" width="8" height="8" rx="2.2" fill="#F2A082" />
           </svg>
-          <div>
-            <h1 class="brand-title">PixelReplay</h1>
-            <div class="brand-sub">16&times;16 Riso Print Studio</div>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <h1 class="brand-title">PixelReplay</h1>
+              <span class="brand-chip">16&times;16 studio</span>
+            </div>
+            <div class="brand-sub">pure DOM whiteboard &middot; click, drag &amp; time-lapse replay</div>
           </div>
         </div>
 
+        <div class="header-doodles" aria-hidden="true">
+          <svg class="doodle-item doodle-cloud" viewBox="0 0 88 46">
+            <path d="M22 40h46a14 14 0 0 0 2-27.8A18 18 0 0 0 36 10a13 13 0 0 0-14 13A10 10 0 0 0 22 40Z" />
+            <circle cx="38" cy="27" r="2.2" class="diag-eye" />
+            <circle cx="52" cy="27" r="2.2" class="diag-eye" />
+            <path d="M42.5 31c1.6 2 3.4 2 5 0" class="diag-smile" />
+          </svg>
+          <svg class="doodle-item doodle-heart" viewBox="0 0 42 38">
+            <rect x="6" y="4" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+            <rect x="26" y="4" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+            <rect x="2" y="10" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+            <rect x="11" y="10" width="10" height="10" rx="2" fill="#F9DB9B" stroke="#825210" stroke-width="1.6" />
+            <rect x="21" y="10" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+            <rect x="30" y="10" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+            <rect x="8" y="18" width="10" height="10" rx="2" fill="#DFCEF2" stroke="#6B428C" stroke-width="1.6" />
+            <rect x="16" y="18" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+            <rect x="24" y="18" width="10" height="10" rx="2" fill="#C4DCF8" stroke="#315A9C" stroke-width="1.6" />
+            <rect x="16" y="26" width="10" height="10" rx="2" fill="#F4B7A0" stroke="#9C4620" stroke-width="1.6" />
+          </svg>
+          <svg class="doodle-item doodle-star" viewBox="0 0 28 28">
+            <path d="M14 2c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12 6.2-.9 11.1-5.8 12-12Z" fill="#FDF3E1" stroke="#825210" stroke-width="1.8" />
+          </svg>
+        </div>
+
         <div class="header-actions">
-          <button id="btn-export" class="btn" type="button">Export PNG</button>
-          <button id="btn-clear" class="btn" type="button">Clear Board</button>
+          <span class="save-badge" aria-hidden="true">
+            <span class="save-dot"></span>
+            auto-saved
+          </span>
+          <button id="btn-export" class="btn btn-export" type="button">
+            <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M9 2.5v8.2m0 0-3.2-3.2M9 10.7l3.2-3.2M3 12.8v1.4a1.3 1.3 0 0 0 1.3 1.3h9.4a1.3 1.3 0 0 0 1.3-1.3v-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Export PNG
+          </button>
+          <button id="btn-clear" class="btn btn-clear" type="button">
+            <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.2A1.2 1.2 0 0 0 7 15.3h4a1.2 1.2 0 0 0 1.2-1.1L13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Clear Board
+          </button>
         </div>
       </header>
 
       <div id="status-banner" class="status-banner" role="alert" hidden></div>
 
       <main class="studio-main">
-        <aside class="panel" aria-label="Drawing tools and replay controls">
-          <section>
-            <h2 class="section-label">Tools</h2>
-            <div class="tool-row" role="group" aria-label="Drawing tool">
-              <button id="tool-brush" class="btn" type="button" aria-pressed="true">Brush</button>
-              <button id="tool-eraser" class="btn" type="button" aria-pressed="false">Eraser</button>
-              <button id="tool-fill" class="btn" type="button" aria-pressed="false">Fill</button>
-            </div>
-          </section>
+        <!-- LEFT: Pinned whiteboard with 4 cute brown slotted screws -->
+        <section class="whiteboard-card" aria-label="16 by 16 pixel whiteboard">
+          <span class="screw screw-tl" aria-hidden="true"></span>
+          <span class="screw screw-tr" aria-hidden="true"></span>
+          <span class="screw screw-bl" aria-hidden="true"></span>
+          <span class="screw screw-br" aria-hidden="true"></span>
 
-          <section>
-            <h2 class="section-label">Ink Palette</h2>
-            <div class="color-row">
-              <span id="active-swatch" class="active-swatch" aria-hidden="true"></span>
-              <span id="active-hex" class="active-hex">#C83E2B</span>
-              <input
-                id="color-picker"
-                class="color-picker"
-                type="color"
-                value="#c83e2b"
-                aria-label="Custom ink color picker"
-              />
-            </div>
-            <div id="palette-grid" class="palette-grid" role="group" aria-label="Preset swatches"></div>
-          </section>
-
-          <section>
-            <h2 class="section-label">History</h2>
-            <div class="history-actions">
-              <button id="btn-undo" class="btn" type="button">Undo</button>
-              <button id="btn-redo" class="btn" type="button">Redo</button>
-            </div>
-          </section>
-
-          <section>
-            <h2 class="section-label">Time-Lapse Replay</h2>
-            <div class="speed-row" role="group" aria-label="Replay speed">
-              <button class="btn speed-btn" type="button" data-speed="1" aria-pressed="true">1&times;</button>
-              <button class="btn speed-btn" type="button" data-speed="2" aria-pressed="false">2&times;</button>
-              <button class="btn speed-btn" type="button" data-speed="4" aria-pressed="false">4&times;</button>
-            </div>
-            <div class="replay-actions">
-              <button id="btn-replay" class="btn btn-primary" type="button">Replay Artwork</button>
-              <button id="btn-stop-replay" class="btn btn-stop" type="button" hidden>Stop Replay</button>
-            </div>
-          </section>
-        </aside>
-
-        <section class="stage-panel" aria-label="16 by 16 pixel proof sheet">
           <div class="stage-top">
-            <span class="section-label" style="margin: 0">Archival Proof Sheet &middot; Pure DOM Grid</span>
+            <span class="board-label">pixel whiteboard &middot; 16&times;16 DOM grid</span>
             <span id="coord-readout" class="coord-readout">X --  Y --</span>
           </div>
 
@@ -107,19 +143,19 @@
           </div>
 
           <div class="stats-bar" aria-label="Canvas and history metrics">
-            <div class="stat-box">
+            <div class="stat-box stat-accent">
               <span class="stat-key">Pixels</span>
               <span id="stat-pixels" class="stat-val">0</span>
             </div>
-            <div class="stat-box">
+            <div class="stat-box stat-plum">
               <span class="stat-key">Undo Depth</span>
               <span id="stat-undo" class="stat-val">0</span>
             </div>
-            <div class="stat-box">
+            <div class="stat-box stat-honey">
               <span class="stat-key">Redo Depth</span>
               <span id="stat-redo" class="stat-val">0</span>
             </div>
-            <div class="stat-box">
+            <div class="stat-box stat-peach">
               <span class="stat-key">Replay Log</span>
               <span id="stat-replay" class="stat-val">0</span>
             </div>
@@ -130,6 +166,102 @@
             <span id="toast-live" class="toast-live" aria-live="polite"></span>
           </div>
         </section>
+
+        <!-- RIGHT: Multiple separate cute pastel tool cards -->
+        <aside class="tools-dock" aria-label="Drawing tools and replay controls">
+          <section class="tool-card card-tools">
+            <div class="card-head">
+              <h2 class="section-label">Tools</h2>
+              <span class="card-tag tag-blue">draw</span>
+            </div>
+            <div class="tool-row" role="group" aria-label="Drawing tool">
+              <button id="tool-brush" class="btn btn-tool" type="button" aria-pressed="true">
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M11.6 3.2l3.2 3.2L6.6 14.6l-3.6.4.4-3.6 8.2-8.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                Brush
+              </button>
+              <button id="tool-eraser" class="btn btn-tool" type="button" aria-pressed="false">
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M6.8 14.5H3.5l-.8-.8a1.4 1.4 0 0 1 0-2L9.5 4.9a1.4 1.4 0 0 1 2 0l3.6 3.6a1.4 1.4 0 0 1 0 2l-4 4H6.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                Eraser
+              </button>
+              <button id="tool-fill" class="btn btn-tool" type="button" aria-pressed="false">
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M4.2 9.2L9 4.4l4.8 4.8L9 14l-4.8-4.8Zm10 2.5c1 1.4 1.3 2.1 1.3 2.7a1.3 1.3 0 0 1-2.6 0c0-.6.3-1.3 1.3-2.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                Fill
+              </button>
+            </div>
+          </section>
+
+          <section class="tool-card card-palette">
+            <div class="card-head">
+              <h2 class="section-label">Ink Palette</h2>
+              <span class="card-tag tag-plum">16 colors</span>
+            </div>
+            <div class="color-row">
+              <span id="active-swatch" class="active-swatch" aria-hidden="true"></span>
+              <span id="active-hex" class="active-hex">#C83E2B</span>
+              <input
+                id="color-picker"
+                class="color-picker"
+                type="color"
+                value="#c83e2b"
+                aria-label="Custom ink color picker"
+              />
+            </div>
+            <div id="palette-grid" class="palette-grid" role="group" aria-label="Preset swatches"></div>
+          </section>
+
+          <section class="tool-card card-history">
+            <div class="card-head">
+              <h2 class="section-label">History</h2>
+              <span class="card-tag tag-honey">undo / redo</span>
+            </div>
+            <div class="history-actions">
+              <button id="btn-undo" class="btn btn-history" type="button">
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M6.8 5.2L3.5 8.5l3.3 3.3M3.8 8.5h6.7a4 4 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Undo
+              </button>
+              <button id="btn-redo" class="btn btn-history" type="button">
+                Redo
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M11.2 5.2l3.3 3.3-3.3 3.3m3-3.3H7.5a4 4 0 0 0 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="tool-card card-replay">
+            <div class="card-head">
+              <h2 class="section-label">Time-Lapse Replay</h2>
+              <span class="card-tag tag-peach">animate</span>
+            </div>
+            <div class="speed-row" role="group" aria-label="Replay speed">
+              <button class="btn speed-btn" type="button" data-speed="1" aria-pressed="true">1&times;</button>
+              <button class="btn speed-btn" type="button" data-speed="2" aria-pressed="false">2&times;</button>
+              <button class="btn speed-btn" type="button" data-speed="4" aria-pressed="false">4&times;</button>
+            </div>
+            <div class="replay-actions">
+              <button id="btn-replay" class="btn btn-primary" type="button">
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M5.5 3.8L14 9l-8.5 5.2V3.8Z" fill="currentColor" />
+                </svg>
+                Replay Artwork
+              </button>
+              <button id="btn-stop-replay" class="btn btn-stop" type="button" hidden>
+                <svg class="btn-icon" viewBox="0 0 18 18" aria-hidden="true">
+                  <rect x="4.5" y="4.5" width="9" height="9" rx="2" fill="currentColor" />
+                </svg>
+                Stop Replay
+              </button>
+            </div>
+          </section>
+        </aside>
       </main>
     </div>
 

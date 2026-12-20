@@ -16,5 +16,5 @@
 | `RULE-10` `localStorage` persistence + Clear Board | `SS-03`, `SS-07` #8 | **PASS** | Key `pixelreplay.v1.state` w/ schema validation & quota/security fallbacks; reload verified live CDP |
 | `RULE-11` Bonus Flood Fill + PNG Export | `SS-07` #9 | **PASS** | Iterative 4-connected BFS fill (`history.js`) + `256×256` nearest-neighbor `toBlob` PNG export (`exporter.js`) |
 | `RULE-12` Zero console errors & XSS hygiene | `SS-07` #10 | **PASS** | Zero unsafe sinks, zero `console.*`, live CDP `CONSOLE_ERRORS: []`, `EXCEPTIONS: []`, `FAILED_REQS: []` |
-| `RULE-13` Anti-AI-slop distinct WCAG-verified palette | User + Baseline | **PASS** | Pine cutting mat `#162925` (ΔE76 `13.6`/`13.3`/`80.9` vs prior 3), 13/13 WCAG pairs pass |
+| `RULE-13` Cute light WCAG-verified palette (zero dark AI red/green) | User + Baseline | **PASS** | Sunny Craftroom Whiteboard (`#EEF4FA`), 4 brown corner screws, 4 pastel-accented right tool cards, 15/15 WCAG 2.1 AA pairs pass |
 | `RULE-14` `README.md` Q01/Q02, screenshots & deploy-ready | `SS-06`, `SS-07` #11 | **PASS** | Exact code symbols in `src/README.md`, 2 real PNG screenshots, `08-submission/` staged (no fabricated live URL) |

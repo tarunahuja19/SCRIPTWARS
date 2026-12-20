@@ -249,33 +249,41 @@ test('static hygiene: zero external deps/URLs, zero banned sinks, pure DOM grid 
   assert.ok(!/cell\.addEventListener/.test(app), 'Must delegate pointer listeners on parent grid, not cells');
 });
 
-test('Cutting-Mat Riso Atelier palette meets WCAG 2.1 AA contrast', () => {
-  const desk = '#162925';
-  const panel = '#1E3530';
-  const sunken = '#101F1C';
-  const borderUi = '#688A81';
-  const ink = '#F4EFE3';
-  const muted = '#B5C8C1';
-  const coral = '#FF7A63';
-  const ochre = '#F0BE45';
+test('Sunny Craftroom Whiteboard palette meets WCAG 2.1 AA contrast', () => {
+  const bg = '#EEF4FA';
+  const card = '#FFFFFF';
+  const well = '#F5F8FC';
+  const borderUi = '#7D8590';
+  const ink = '#282F3A';
+  const muted = '#565E6B';
+  const accent = '#315A9C';
+  const accentBg = '#EAF1FC';
+  const plum = '#6B428C';
+  const plumBg = '#F5EFFA';
+  const honey = '#825210';
+  const honeyBg = '#FDF3E1';
+  const peach = '#9C4620';
+  const peachBg = '#FDEEE6';
 
   const pairs = [
-    ['ink on desk', ink, desk, 4.5],
-    ['ink on panel', ink, panel, 4.5],
-    ['ink on sunken', ink, sunken, 4.5],
-    ['muted on desk', muted, desk, 4.5],
-    ['muted on panel', muted, panel, 4.5],
-    ['muted on sunken', muted, sunken, 4.5],
-    ['sunken on coral btn', sunken, coral, 4.5],
-    ['sunken on ochre active/stop', sunken, ochre, 4.5],
-    ['ochre alert on sunken', ochre, sunken, 4.5],
-    ['ochre coord on sunken', ochre, sunken, 4.5],
-    ['border on desk', borderUi, desk, 3.0],
-    ['border on panel', borderUi, panel, 3.0],
-    ['border on sunken', borderUi, sunken, 3.0]
+    ['ink on bg', ink, bg, 4.5],
+    ['ink on card', ink, card, 4.5],
+    ['ink on well', ink, well, 4.5],
+    ['muted on bg', muted, bg, 4.5],
+    ['muted on card', muted, card, 4.5],
+    ['muted on well', muted, well, 4.5],
+    ['card on accent btn', card, accent, 4.5],
+    ['accent on accentBg', accent, accentBg, 4.5],
+    ['plum on plumBg', plum, plumBg, 4.5],
+    ['honey on honeyBg', honey, honeyBg, 4.5],
+    ['peach on peachBg', peach, peachBg, 4.5],
+    ['card on peach btn', card, peach, 4.5],
+    ['border on bg', borderUi, bg, 3.0],
+    ['border on card', borderUi, card, 3.0],
+    ['border on well', borderUi, well, 3.0]
   ];
-  for (const [label, fg, bg, min] of pairs) {
-    const r = contrast(fg, bg);
+  for (const [label, fg, bgCol, min] of pairs) {
+    const r = contrast(fg, bgCol);
     assert.ok(r >= min, label + ' contrast ' + r.toFixed(2) + ' < ' + min);
   }
 });

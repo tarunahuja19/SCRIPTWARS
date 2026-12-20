@@ -1,7 +1,8 @@
 # 05 — Developer Notes (`challenges/pixel-replay/`)
 
-- **Visual Theme:** *Cutting-Mat Riso Atelier* — deep pine self-healing cutting mat (`#162925`, ΔE76 `13.6` vs GateCraft, `13.3` vs LogStream, `80.9` vs PortalTab), cream ink (`#F4EFE3`), risograph coral (`#FF7A63`), ochre (`#F0BE45`), framing a `#FCFBF7` archival proof sheet for the pure DOM 16×16 CSS Grid.
+- **Visual Theme (v2 Sunny Craftroom Whiteboard):** Replaced dark pine cutting mat with a light, cute craftroom studio (`#EEF4FA` pastel sky graph paper with gently moving pure-SVG diagrams: pencil, paintbrush, palette, sparkles, dashed ring around margins + smiley cloud, pixel heart, and star centered inside the rounded header). **LEFT** column holds a glossy cream-framed whiteboard mounted with **4 hand-angled brown slotted corner screws** (`.screw-tl/tr/bl/br`); **RIGHT** column holds **4 separate rounded stationery cards** (`Tools` blueberry `#315A9C`, `Ink Palette` plum `#6B428C`, `History` honey `#825210`, `Time-Lapse Replay` peach-caramel `#9C4620`) — zero dark AI red/green, offline-safe rounded typography (`Arial Rounded MT Bold` / `Century Gothic`).
+- **Full-Width Horizontal Fit:** `max-width: 1680px` widescreen shell filling `1440×820` cleanly in a single viewport with zero vertical scrollbar and zero horizontal overflow (`480×800` `scrollW: 465 <= 480`).
 - **Zero Per-Cell Listeners:** Exactly 1 set of pointer listeners on `#pixel-grid` (`setPointerCapture` + `document.elementFromPoint` + `window` `pointerup`/`pointercancel`/`blur` safety net).
 - **Both Optional #9 Bonuses Built:** Iterative 4-connected BFS Paint Bucket (Flood Fill) + crisp `256×256` (`16×`) nearest-neighbor PNG Export (`canvas.toBlob()`).
 - **Sample Artwork Policy:** Starter "Riso Tulip" sprite loads strictly when `localStorage` status is `'empty'`; saved or cleared boards are always respected on reload.
-- **Prior Challenges Untouched:** `challenges/gatecraft-lite/`, `challenges/logstream-50k/`, and `challenges/portaltab/` remain unchanged.
+- **Prior Challenges Untouched:** `challenges/gatecraft-lite/`, `logstream-50k/`, `portaltab/`, and `cadence-lock/` remain unchanged.

@@ -1,8 +1,8 @@
-# PixelReplay — 16×16 Riso Print Studio
+# PixelReplay — 16×16 Craftroom Pixel Studio
 
 A zero-dependency Vanilla HTML, CSS, and JavaScript pixel art editor built on a pure DOM **16×16 CSS Grid** (`grid-template-columns: repeat(16, 1fr)`), featuring delegated click-and-drag painting, a grouped branching Undo/Redo stack, animated chronological Time-Lapse Replay (`1×`, `2×`, `4×`), `localStorage` persistence, and both optional bonuses (**Flood Fill / Paint Bucket** and **crisp 256×256 PNG Export**).
 
-Styled as a **Cutting-Mat Riso Atelier** — pine self-healing cutting mat (`#162925`), archival proof-sheet plate (`#FCFBF7`), cream ink (`#F4EFE3`), risograph coral (`#FF7A63`), and ochre highlights (`#F0BE45`).
+Styled as a **Sunny Craftroom Whiteboard** — pastel sky graph-paper background (`#EEF4FA`) with gently moving inline-SVG doodles (pencil, paintbrush, palette, sparkles, dashed ring, plus smiley cloud & pixel heart centered in the rounded header, all respecting `prefers-reduced-motion`), a glossy **left-side whiteboard** mounted with **4 cute brown slotted corner screws**, and **4 separate right-side pastel stationery tool cards** (`Tools` blueberry, `Ink Palette` plum, `History` honey, `Time-Lapse Replay` peach-caramel) — zero dark AI red/green anywhere, offline-safe rounded fonts, full widescreen horizontal layout (`max-width: 1680px`).
 
 ![PixelReplay studio with sample Riso Tulip artwork](docs/screenshots/studio-home.png)
 
