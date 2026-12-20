@@ -1,25 +1,25 @@
 :root {
-  /* Minimalist Floating Slate PCB Lab — crisp dark-mode IDE (SS-05 compliant) */
-  --bg-desk: #090C10;
-  --bg-canvas: #101920;
-  --bg-panel: #121820;
-  --bg-control: #1A222D;
-  --border-subtle: #202B36;
-  --border-ui: #5E7087;
-  --text-primary: #E8EEF5;
-  --text-muted: #94A2B3;
+  /* Minimalist Dark Black ("Obsidian Carbon") — crisp dark-mode IDE (SS-05 compliant) */
+  --bg-desk: #000000;
+  --bg-canvas: #050506;
+  --bg-panel: #0A0A0C;
+  --bg-control: #16161A;
+  --border-subtle: #1C1C22;
+  --border-ui: #636973;
+  --text-primary: #F0F2F5;
+  --text-muted: #969BA4;
   --sig-high: #4CE0FF;
-  --sig-low: #5C6D81;
+  --sig-low: #636973;
   --accent-amber: #F5A524;
   --danger: #FF6B6B;
   --radius: 10px;
   --radius-panel: 16px;
   --font-mono: "Cascadia Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
   --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --topbar-h: 50px;
-  --parts-w: 186px;
-  --inspector-w: 204px;
-  --timing-h: 120px;
+  --topbar-h: 54px;
+  --parts-w: 242px;
+  --inspector-w: 222px;
+  --timing-h: 128px;
 }
 
 *, *::before, *::after {
@@ -61,15 +61,15 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Outer Tray With Detached Floating Islands */
+/* Outer Tray With Detached Floating Obsidian Islands */
 .app-shell {
   display: flex;
   flex-direction: column;
   width: 100vw;
   height: 100dvh;
   max-width: 100%;
-  padding: 12px;
-  gap: 12px;
+  padding: 14px;
+  gap: 14px;
   overflow: hidden;
   background: var(--bg-desk);
 }
@@ -80,14 +80,13 @@ html, body {
   height: var(--topbar-h);
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
+  gap: 10px;
+  padding: 0 16px;
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
   overflow: hidden;
   white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
 }
 
 .brand {
@@ -184,7 +183,7 @@ html, body {
 }
 
 .btn:active:not(:disabled) {
-  background: #141B24;
+  background: #202026;
 }
 
 .btn:disabled {
@@ -337,7 +336,8 @@ input:focus-visible,
 
 .status-stable {
   color: var(--text-muted);
-  background: var(--bg-control);
+  background: transparent;
+  border: 1px solid #2A2A32;
 }
 
 .status-prop {
@@ -358,7 +358,7 @@ input:focus-visible,
   justify-content: space-between;
   gap: 12px;
   padding: 8px 14px;
-  background: #22170D;
+  background: #171005;
   border: 1px solid rgba(245, 165, 36, 0.55);
   border-radius: 12px;
   color: var(--text-primary);
@@ -366,7 +366,7 @@ input:focus-visible,
 }
 
 .alert-banner.is-error {
-  background: #261316;
+  background: #1A0A0D;
   border-color: rgba(255, 107, 107, 0.55);
 }
 
@@ -374,7 +374,7 @@ input:focus-visible,
 .workspace-row {
   flex: 1 1 auto;
   display: flex;
-  gap: 12px;
+  gap: 14px;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
@@ -389,7 +389,6 @@ input:focus-visible,
   border-radius: var(--radius-panel);
   min-height: 0;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
 }
 
 .parts-rail {
@@ -405,97 +404,154 @@ input:focus-visible,
 }
 
 .rail-header {
-  flex: 0 0 38px;
-  height: 38px;
+  flex: 0 0 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .rail-title {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--text-primary);
 }
 
 .rail-meta {
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--text-muted);
 }
 
-/* ── Left Palette (Borderless Minimalist Rows — Zero Nested Box Soup!) ── */
+/* ── Left Palette (Tactile Hardware Strips + 2×3 Logic Gate Tile Grid) ── */
 .palette-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 12px 10px;
+  padding: 14px 12px 12px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #2A2A32 transparent;
+}
+
+.palette-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .palette-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
-  padding: 0 8px 6px;
-  margin-bottom: 2px;
+  padding: 0 2px;
+}
+
+.palette-group-title::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--border-subtle);
 }
 
 .palette-grid {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
 }
 
+/* Shared tactile obsidian part card */
 .palette-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   width: 100%;
-  height: 38px;
-  padding: 0 8px;
-  background: transparent;
+  height: 54px;
+  padding: 0 11px 0 8px;
+  background: #111115;
   color: var(--text-primary);
-  border: 1px solid transparent;
-  border-radius: 10px;
+  border: 1px solid #222229;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   cursor: pointer;
   text-align: left;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease, color 140ms ease;
 }
 
 .palette-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #16161C;
+  border-color: #3E434D;
+}
+
+.palette-item:active {
+  transform: translateY(1px);
 }
 
 .palette-item[aria-pressed="true"] {
-  background: rgba(76, 224, 255, 0.13);
+  background: rgba(76, 224, 255, 0.09);
+  border-color: rgba(76, 224, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(76, 224, 255, 0.22),
+    0 0 0 1px rgba(76, 224, 255, 0.15);
   color: var(--sig-high);
 }
 
+/* Recessed obsidian icon well inside every part tile */
 .palette-icon {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 22px;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 36px;
+  padding: 6px 8px;
+  background: #050507;
+  border: 1px solid #1E1E26;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.palette-item:hover .palette-icon {
+  background: #07090C;
+  border-color: rgba(76, 224, 255, 0.35);
+}
+
+.palette-item[aria-pressed="true"] .palette-icon {
+  background: #06141A;
+  border-color: rgba(76, 224, 255, 0.55);
 }
 
 .palette-icon .ico-stroke {
   fill: none;
-  stroke: var(--sig-low);
-  stroke-width: 1.6;
+  stroke: #767C87;
+  stroke-width: 1.8;
   stroke-linecap: round;
+  transition: stroke 140ms ease;
+}
+
+.palette-item:hover .palette-icon .ico-stroke,
+.palette-item[aria-pressed="true"] .palette-icon .ico-stroke {
+  stroke: var(--sig-high);
 }
 
 .palette-icon .ico-body {
-  fill: var(--bg-canvas);
+  fill: #121217;
   stroke: var(--text-primary);
-  stroke-width: 1.4;
+  stroke-width: 1.6;
+  transition: stroke 140ms ease, fill 140ms ease;
+}
+
+.palette-item[aria-pressed="true"] .palette-icon .ico-body {
+  fill: #0B2630;
+  stroke: var(--sig-high);
 }
 
 .palette-icon .ico-accent {
@@ -505,63 +561,123 @@ input:focus-visible,
 .palette-icon .ico-accent-stroke {
   fill: none;
   stroke: var(--sig-high);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
 }
 
 .palette-label {
+  flex: 1 1 auto;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
   min-width: 0;
 }
 
 .palette-name {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.15;
 }
 
 .palette-sub {
-  font-size: 9.5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
   color: var(--text-muted);
+  padding: 2px 6px;
+  background: #1A1A21;
+  border-radius: 999px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.palette-item[aria-pressed="true"] .palette-sub {
+  background: rgba(76, 224, 255, 0.16);
+  color: var(--sig-high);
+}
+
+/* 2×3 symmetry tile grid for Logic Gates (second palette section) */
+.palette-section:last-child .palette-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.palette-section:last-child .palette-item {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 86px;
+  padding: 8px 8px 9px;
+  gap: 8px;
+}
+
+.palette-section:last-child .palette-icon {
+  flex: 0 0 42px;
+  width: 100%;
+  height: 42px;
+  padding: 7px 10px;
+}
+
+.palette-section:last-child .palette-label {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.palette-section:last-child .palette-name {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.palette-section:last-child .palette-sub {
+  font-size: 9.5px;
+  padding: 1.5px 5px;
+  background: #18181F;
 }
 
 .rail-footer {
   flex: 0 0 auto;
-  padding: 10px 14px 12px;
+  padding: 12px 14px 13px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  background: #070709;
 }
 
 .hint-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 10.5px;
+  gap: 10px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
 .keycap {
   flex: 0 0 auto;
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  padding: 2px 6px;
-  min-width: 36px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  min-width: 42px;
   text-align: center;
   color: var(--text-primary);
-  background: var(--bg-control);
-  border-radius: 5px;
+  background: #121217;
+  border: 1px solid #26262E;
+  border-radius: 6px;
 }
 
-/* ── Center Matte Slate-Teal PCB Workbench Island ─────────────────────── */
+/* ── Center Minimalist Dark Black PCB Workbench Island ────────────────── */
 .stage-column {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -576,12 +692,9 @@ input:focus-visible,
   min-height: 0;
   min-width: 0;
   background: var(--bg-canvas);
-  border: 1px solid #1E2C38;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
   overflow: hidden;
-  box-shadow:
-    inset 0 0 80px rgba(0, 0, 0, 0.28),
-    0 10px 26px rgba(0, 0, 0, 0.34);
 }
 
 .circuit-svg {
@@ -595,17 +708,17 @@ input:focus-visible,
   user-select: none;
 }
 
-/* ── Minimalist Dot-Matrix Perfboard & Rulers ─────────────────────────── */
+/* ── Minimalist Monochrome Dot-Matrix Perfboard & Rulers ──────────────── */
 .grid-dot-minor {
-  fill: #243340;
+  fill: #1D1D22;
 }
 
 .grid-dot-major {
-  fill: #3A5164;
+  fill: #34363E;
 }
 
 .ruler-label {
-  fill: #94A2B3;
+  fill: #969BA4;
   font-family: var(--font-mono);
   font-size: 8.5px;
   pointer-events: none;
@@ -622,8 +735,8 @@ input:focus-visible,
 /* ── Real Physical Insulated Jumper Wires ─────────────────────────────── */
 .wire-shadow {
   fill: none;
-  stroke: rgba(0, 0, 0, 0.45);
-  stroke-width: 7;
+  stroke: rgba(0, 0, 0, 0.72);
+  stroke-width: 7.2;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
@@ -631,8 +744,8 @@ input:focus-visible,
 
 .wire-halo {
   fill: none;
-  stroke: #091015;
-  stroke-width: 6.2;
+  stroke: #000000;
+  stroke-width: 6.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
@@ -640,7 +753,7 @@ input:focus-visible,
 }
 
 .wire-group.is-high .wire-halo {
-  stroke: #0E3444;
+  stroke: #0B2A34;
 }
 
 .wire-line {
@@ -710,14 +823,14 @@ input:focus-visible,
 
 .wire-mid-dot {
   fill: var(--sig-low);
-  stroke: #091015;
+  stroke: #000000;
   stroke-width: 1.5;
   pointer-events: none;
 }
 
 .wire-group.is-high .wire-mid-dot {
   fill: var(--sig-high);
-  stroke: #0E3444;
+  stroke: #0B2A34;
 }
 
 /* ── Minimalist Floating Silkscreen Gates (Zero Box Soup!) ────────────── */
@@ -730,15 +843,15 @@ input:focus-visible,
 }
 
 .gate-plate {
-  fill: rgba(18, 24, 32, 0.28);
+  fill: rgba(16, 16, 20, 0.24);
   stroke: transparent;
   stroke-width: 1.25;
   transition: stroke 120ms ease, fill 120ms ease;
 }
 
 .gate:hover .gate-plate {
-  fill: rgba(26, 36, 48, 0.62);
-  stroke: #3A4D60;
+  fill: rgba(24, 24, 30, 0.72);
+  stroke: #34363E;
 }
 
 .gate.is-selected .gate-plate {
@@ -774,7 +887,7 @@ input:focus-visible,
 }
 
 .sym-body {
-  fill: #18232D;
+  fill: #0F0F13;
   stroke: var(--text-primary);
   stroke-width: 1.8;
   stroke-linejoin: round;
@@ -782,7 +895,7 @@ input:focus-visible,
 }
 
 .gate.is-high .sym-body {
-  fill: #113241;
+  fill: #09242E;
   stroke: var(--sig-high);
 }
 
@@ -806,26 +919,26 @@ input:focus-visible,
 }
 
 .gate.is-high .sym-bubble {
-  fill: #113241;
+  fill: #09242E;
   stroke: var(--sig-high);
 }
 
 /* Tactile Pill Toggle Switch Input */
 .switch-rail {
-  fill: #0B1117;
+  fill: #060608;
   stroke: var(--border-ui);
   stroke-width: 1.5;
   pointer-events: none;
 }
 
 .gate.is-high .switch-rail {
-  fill: #0D2D3A;
+  fill: #09242E;
   stroke: var(--sig-high);
 }
 
 .switch-puck {
-  fill: #394859;
-  stroke: #7F92A8;
+  fill: #3D4048;
+  stroke: #8A909A;
   stroke-width: 1.25;
   pointer-events: none;
   transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), fill 130ms ease, stroke 130ms ease;
@@ -853,7 +966,7 @@ input:focus-visible,
 
 /* Mini Oscilloscope Clock Block */
 .clock-screen {
-  fill: #0B1218;
+  fill: #060608;
   stroke: var(--border-ui);
   stroke-width: 1.5;
   pointer-events: none;
@@ -877,7 +990,7 @@ input:focus-visible,
 }
 
 .clock-track {
-  fill: #1A2632;
+  fill: #1C1C22;
   pointer-events: none;
 }
 
@@ -888,14 +1001,14 @@ input:focus-visible,
 
 /* Domed Glass LED Output Hardware */
 .led-bezel {
-  fill: #0B1117;
-  stroke: #6E7E91;
+  fill: #060608;
+  stroke: #6E737D;
   stroke-width: 2;
   pointer-events: none;
 }
 
 .led-lens {
-  fill: #1A2530;
+  fill: #18181D;
   stroke: var(--sig-low);
   stroke-width: 1.6;
   pointer-events: none;
@@ -945,8 +1058,8 @@ input:focus-visible,
 
 /* State pip badge on logic gates */
 .out-pip-bg {
-  fill: #0B1117;
-  stroke: #2A3846;
+  fill: #0A0A0C;
+  stroke: #2A2A32;
   stroke-width: 1;
   pointer-events: none;
 }
@@ -970,10 +1083,10 @@ input:focus-visible,
   fill: var(--bg-desk);
 }
 
-/* Metallic PCB Solder-Pad Pins */
+/* Metallic Solder-Pad Pins */
 .pin-visual {
   fill: var(--bg-canvas);
-  stroke: #8A9CB0;
+  stroke: #8A909A;
   stroke-width: 2.2;
   pointer-events: none;
   transition: fill 90ms ease, stroke 90ms ease;
@@ -1052,7 +1165,6 @@ input:focus-visible,
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
   overflow: hidden;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
 }
 
 .timing-strip.collapsed {
@@ -1060,12 +1172,12 @@ input:focus-visible,
 }
 
 .timing-header {
-  flex: 0 0 32px;
-  height: 32px;
+  flex: 0 0 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1076,7 +1188,7 @@ input:focus-visible,
 .timing-body {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 4px 10px;
+  padding: 5px 12px;
   background: var(--bg-canvas);
 }
 
@@ -1087,7 +1199,7 @@ input:focus-visible,
 }
 
 .timing-grid {
-  stroke: #1B2732;
+  stroke: #191920;
   stroke-width: 1;
 }
 
@@ -1126,17 +1238,17 @@ input:focus-visible,
 .inspector-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .insp-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 14px;
+  gap: 10px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1228,7 +1340,7 @@ input:focus-visible,
 
 .stat-v {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
   margin-top: 2px;
@@ -1289,18 +1401,60 @@ input:focus-visible,
 .shortcut-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 11px;
+  gap: 8px;
+  font-size: 11.5px;
   color: var(--text-muted);
 }
 
 .shortcut-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
 
-/* ── Reduced Motion & Narrow Viewport Guard ───────────────────────────── */
+/* ── Reduced Motion, Short Heights & Narrow Viewport Guards ───────────── */
+@media (max-height: 760px) {
+  .palette-body {
+    padding: 10px;
+    gap: 12px;
+  }
+  .palette-grid {
+    gap: 6px;
+  }
+  .palette-item {
+    height: 46px;
+    padding: 0 9px 0 6px;
+    gap: 9px;
+  }
+  .palette-icon {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 32px;
+    padding: 5px 6px;
+  }
+  .palette-section:last-child .palette-grid {
+    gap: 6px;
+  }
+  .palette-section:last-child .palette-item {
+    height: 74px;
+    padding: 6px 7px 7px;
+    gap: 5px;
+  }
+  .palette-section:last-child .palette-icon {
+    flex: 0 0 36px;
+    height: 36px;
+    padding: 5px 8px;
+  }
+  .palette-name {
+    font-size: 12px;
+  }
+  .rail-footer {
+    padding: 9px 12px 10px;
+    gap: 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
@@ -1318,8 +1472,8 @@ input:focus-visible,
 
 @media (max-width: 1080px) {
   :root {
-    --parts-w: 158px;
-    --inspector-w: 180px;
+    --parts-w: 192px;
+    --inspector-w: 186px;
   }
   .brand-tag {
     display: none;

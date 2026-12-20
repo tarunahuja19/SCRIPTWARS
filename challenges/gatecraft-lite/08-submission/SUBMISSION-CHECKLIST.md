@@ -11,7 +11,7 @@ All items verified against `inputs/extracted-brief.md` (`SS-01..SS-08`), `pipeli
   - [x] **CP2:** Discrete double-buffered tick simulation loop with `Play`/`Pause`, `Single-Step`, `1–20 Hz` speed slider, tick counter, and `STABLE`/`PROP`/`OSC` status chip; SR-Latch, 3×NOT Ring Oscillator, and self-loop `NOT` run without stack overflow or freezing.
   - [x] **CP3:** `Blob` JSON export, strict schema-validated JSON import (zero ID collisions), `localStorage` auto-save with `SecurityError`/`QuotaExceededError` in-memory fallback banner, and 3 one-click presets (`SR-Latch`, `Half Adder`, `Ring Osc`).
 - [x] **`SS-04` (`03_TECHNICAL_DETAILS.MD`):** Strictly Vanilla HTML/CSS/JS (zero Fabric.js, Konva, React Flow, CDNs); zero naive recursive `getOutput()`; two-phase double-buffered `stepSimulation(state)` with documented deviation (`wireId`-keyed Map + `nextClockTicks` Map); cascading `deleteGate` removes every connected wire (incl. self-loops) with zero dangling refs.
-- [x] **`SS-05` (`04_TECH_STACK.TXT`):** HTML5 fixed-grid `<svg>` + semantic detached floating toolbar/rails; CSS3 dark-mode "Minimalist Floating Slate PCB Lab" layout (`#090C10` desk / `#101920` matte slate-teal perfboard / `#121820` floating panels, all WCAG contrast ratios verified); ES6+ Pointer Events + `localStorage` / JSON persistence.
+- [x] **`SS-05` (`04_TECH_STACK.TXT`):** HTML5 fixed-grid `<svg>` + semantic detached floating toolbar/rails; CSS3 dark-mode "Minimalist Dark Black (Obsidian Carbon)" layout (`#000000` desk / `#050506` perfboard / `#0A0A0C` floating panels, large `236px` left `PARTS` rail, all WCAG contrast ratios verified); ES6+ Pointer Events + `localStorage` / JSON persistence.
 - [x] **`SS-06` (`05_README_QUESTIONS.MD`):**
   - [x] **Question 01:** `src/README.md` walks through two ticks of `stepSimulation(state)` on the SR-Latch using actual variables (`nextStates`, `nextClockTicks`, `W1..W6`, `U1`, `U2`, `LED1`, `LED2`, `propagateFromGate`) and explains what breaks without the second buffer.
   - [x] **Question 02:** `src/README.md` lists every state/DOM cleanup inside `deleteGate(state, gateId)` for a gate with 3 attached wires, plus both post-import ID collision guards (`extractTrailingNumber` `< Number.MAX_SAFE_INTEGER` high-water scan + `allocateGateId`/`allocateWireId` loops checking `:in:i`, `:out`, and `W${seq}` against used IDs/pins and all 6 `RESERVED_IDS`).
@@ -30,6 +30,6 @@ All items verified against `inputs/extracted-brief.md` (`SS-01..SS-08`), `pipeli
 
 ## Verification Snapshot
 - `node --check` (all `.js` / `.cjs`): **10/10 exit `0`**
-- `node --test tests/sim.test.cjs`: **25/25 PASS** (`251.6ms`, incl. `app.js` `vm` integration test & updated WCAG contrast check)
-- Live Headless Chrome CDP (`1440×820`, `http://` + `file://`): **EXIT `0`** (`SR_LATCH` tick `0003` `STABLE`, `RING_OSC` tick `0008` `OSC` timing open, `FILE_GATES: 6`, **0 console errors / 0 exceptions / 0 failed requests**); both PNG captures visually inspected
-- Guard Audit (`pipeline/07-guard-report.md`): **15/15 Rules PASS** (`SS-05` dark-mode IDE rule preserved in Minimalist Floating Slate PCB Lab redesign)
+- `node --test tests/sim.test.cjs`: **25/25 PASS** (`286.0ms`, incl. `app.js` `vm` integration test & Obsidian Carbon WCAG contrast check)
+- Live Headless Chrome CDP (`1440×820`, `http://` + `file://`): **EXIT `0`** (`SR_LATCH` tick `0003` `STABLE`, `RING_OSC` tick `0008` `OSC` timing open, `FILE_GATES: 6`, **0 console errors / 0 exceptions / 0 failed requests**); both PNG captures visually inspected (zero scrollbars)
+- Guard Audit (`pipeline/07-guard-report.md`): **15/15 Rules PASS** (`SS-05` dark-mode IDE rule preserved in Obsidian Carbon dark-black polish)

@@ -83,6 +83,11 @@
   - `src/docs/screenshots/workbench-sr-latch.png` — detached floating rounded panels (`topbar`, `PARTS`, matte slate-teal perfboard dot-matrix canvas, `INSPECTOR`) with zero glued edges and borderless airy interior; single-row non-wrapping header; physical insulated jumper wires with drop shadows, crossover depth, and glowing dashed HIGH pulse; pill toggle switches (`R=0, S=0`) and domed glass LEDs (`Q=0, Q̄=1`).
   - `src/docs/screenshots/workbench-ring-timing.png` — `OSC` amber status pill, `U1` (`NOT`) HIGH pulse wire, and collapsible 4-probe square-wave `TIMING` strip (`OUT [0], U1 [1], U2 [0], U3 [0]`) rendered cleanly below the canvas.
 
+### Iter 8 — Minimalist Dark Black ("Obsidian Carbon") & Large Left Panel Verification
+- **`node --test challenges/gatecraft-lite/tests/sim.test.cjs`:** **25/25 PASS** (`0` fail, `0` skipped, `286.0ms`), including updated test #14 WCAG contrast assertions (`text/desk` `18.72:1`, `text/canvas` `18.17:1`, `text/panel` `17.64:1`, `text/lowPuck` `9.25:1`, `desk/high` `13.41:1`, `high/lowPuck` `6.62:1`, `muted/canvas` `7.30:1`, `muted/panel` `7.08:1`, `high/canvas` `13.01:1`, `low/canvas` `3.69:1`, `high/low` `3.53:1`, `borderUi/control` `3.26:1`, `borderUi/panel` `3.58:1`, `amber/desk` `10.29:1`, `danger/panel` `7.13:1`).
+- **Live Headless Chrome CDP Verification (`verify_gatecraft_cdp.cjs`, sandboxed, exit `0`):** `SR_LATCH` (`6` gates, `6` wires, `tick: "0003"`, `status: "STABLE"`), `RING_OSC` (`4` gates, `4` wires, `tick: "0008"`, `status: "OSC"`, `timingOpen: true`), `FILE_GATES: 6`, `CONSOLE_ERRORS: []`, `EXCEPTIONS: []`, `FAILED_REQS: []`.
+- **Visual Inspection (`1440×820`):** Initial Obsidian pass showed a tiny vertical scrollbar in `.palette-body`; tightened spacing to `45px` rows / `12px` group gap / `10px 12px` padding and re-captured. Follow-up tactile sidebar pass (`--parts-w: 242px`, wide `I/O & TIMING` strips + `2×3` `LOGIC GATES` tile grid with recessed `#050507` icon wells and right-aligned pill tags) verified **25/25 PASS** (`526.2ms`), CDP exit `0`, and zero scrollbars across both `1440×820` PNG captures.
+
 ## Acceptance Criteria Status
 
 | AC | Rule | Automated Check | Live Browser Check |

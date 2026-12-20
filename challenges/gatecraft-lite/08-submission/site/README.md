@@ -6,7 +6,7 @@ An interactive fixed-grid (`40×24`) digital logic simulator built strictly in *
 
 ## Features
 - **9 Component Types:** `AND`, `OR`, `XOR`, `NOR`, `NAND`, `NOT`, Toggle `INPUT`, `CLOCK` pulse generator (`halfPeriodTicks` 1–64), and `LED` Output.
-- **Minimalist Floating Slate PCB Lab UI:** Crisp dark-mode IDE layout (`SS-05` compliant) with detached rounded floating panels (`#121820`) on a `#090C10` desk framing a matte slate-teal perfboard dot-matrix canvas (`#101920`), borderless open sidebars, segmented preset capsule switcher, physical insulated jumper wires with underlying drop shadows and animated HIGH pulse dashes (respects `prefers-reduced-motion`), pill toggle switches, mini oscilloscope clocks, domed glass LEDs with halos, ANSI/IEEE Std 91/91a gate symbols, WCAG-verified signal encoding (`#4CE0FF` cyan HIGH / filled pins / `"1"` chips vs `#5C6D81` slate LOW / hollow pins / `"0"` chips), `16px` invisible wire hit overlays, and `22px` (`r=11`) pin click targets.
+- **Minimalist Dark Black ("Obsidian Carbon") UI:** Crisp dark-mode IDE layout (`SS-05` compliant) with detached rounded floating `#0A0A0C` panels on a pure `#000000` desk framing a matte `#050506` monochrome dot-matrix PCB canvas, tactile `242px` left `PARTS` drawer (wide `I/O & TIMING` strips + balanced `2×3` `LOGIC GATES` tile grid, recessed icon wells, right-aligned dimension pills, zero scrollbar at `1440×820`), aligned `46px` rail headers, borderless open inspector, segmented preset capsule switcher, physical insulated jumper wires with drop shadows and animated HIGH pulse dashes (respects `prefers-reduced-motion`), pill toggle switches, mini oscilloscope clocks, domed glass LEDs with halos, ANSI/IEEE Std 91/91a gate symbols, WCAG-verified signal encoding (`#4CE0FF` cyan HIGH / filled pins / `"1"` chips vs `#636973` neutral-gray LOW / hollow pins / `"0"` chips), `16px` invisible wire hit overlays, and `22px` (`r=11`) pin click targets.
 - **Feedback-Safe Double-Buffered Tick Engine:** Play, Pause, Single-Step, adjustable tick speed (`1–20 Hz`), tick counter, and live `STABLE` / `PROP` / `OSC` status chip. Handles cross-coupled SR-Latches, 3×NOT Ring Oscillators, and single-gate self-loops with zero stack overflows.
 - **One-Click Demo Presets:** `SR-Latch` (2×NOR), `Half Adder` (`XOR` + `AND`), and `Ring Osc` (3×NOT traveling wave).
 - **Live Timing Diagram & Inspector:** Collapsible square-wave Timing Strip (up to 6 probes, 48-tick window) and right-hand Inspector with live Truth Table row highlighting and editable gate labels.
@@ -15,10 +15,10 @@ An interactive fixed-grid (`40×24`) digital logic simulator built strictly in *
 ---
 
 ## Screenshots
-![GateCraft (Lite) — Minimalist Floating Slate PCB Lab: 2×NOR SR-Latch (R=0, S=0, Q=0, Q̄=1)](docs/screenshots/workbench-sr-latch.png)
-*Default 2×NOR SR-Latch (`R=0, S=0, Q=0, Q̄=1`, tick `0003`) on the detached floating slate-teal PCB perfboard with physical insulated jumper wires, crossover shadows, pill toggles, and domed glass LEDs.*
+![GateCraft (Lite) — Minimalist Dark Black ("Obsidian Carbon"): 2×NOR SR-Latch (R=0, S=0, Q=0, Q̄=1)](docs/screenshots/workbench-sr-latch.png)
+*Default 2×NOR SR-Latch (`R=0, S=0, Q=0, Q̄=1`, tick `0003`) on the pure dark-black PCB perfboard with detached floating panels, large `PARTS` rail, physical insulated jumper wires, pill toggles, and domed glass LEDs.*
 
-![GateCraft (Lite) — Minimalist Floating Slate PCB Lab: 3×NOT Ring Oscillator with Live Timing Strip](docs/screenshots/workbench-ring-timing.png)
+![GateCraft (Lite) — Minimalist Dark Black ("Obsidian Carbon"): 3×NOT Ring Oscillator with Live Timing Strip](docs/screenshots/workbench-ring-timing.png)
 *3×NOT Ring Oscillator at tick `0008` (`OSC` status chip) with the collapsible 4-probe dual-color square-wave Timing Strip open.*
 
 ---
@@ -28,7 +28,7 @@ An interactive fixed-grid (`40×24`) digital logic simulator built strictly in *
 ```text
 src/
 ├── index.html          # Semantic shell + classic <script defer> order
-├── styles.css          # Minimalist Floating Slate PCB Lab tokens, layout, SVG signal states
+├── styles.css          # Minimalist Dark Black ("Obsidian Carbon") tokens, layout, SVG signal states
 ├── README.md           # Documentation, Q1/Q2 answers, schema & deploy guide
 └── js/
     ├── constants.js    # 40×24 grid, GATE_DEFS, limits, storage key

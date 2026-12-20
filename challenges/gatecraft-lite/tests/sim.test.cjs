@@ -1037,29 +1037,29 @@ test('src/ contains zero external URLs, zero banned libs, zero XSS sinks, zero f
   assert.equal(rendererSrc.includes('outLeadActive'), false, 'unused outLeadActive still in renderer.js');
 });
 
-// ── 14. Minimalist Slate PCB Lab WCAG Contrast Verification ───────────────
-test('Minimalist Slate PCB Lab palette meets WCAG 1.4.1 / 1.4.11 contrast ratios', () => {
+// ── 14. Minimalist Dark Black ("Obsidian Carbon") WCAG Contrast Verification ─
+test('Minimalist Dark Black palette meets WCAG 1.4.1 / 1.4.11 contrast ratios', () => {
   const css = fs.readFileSync(path.join(SRC_DIR, 'styles.css'), 'utf8');
-  assert.ok(css.includes('--border-ui: #5E7087;'));
-  assert.ok(css.includes('fill: #94A2B3;'));
-  assert.ok(css.includes('fill: #394859;'));
+  assert.ok(css.includes('--border-ui: #636973;'));
+  assert.ok(css.includes('fill: #969BA4;'));
+  assert.ok(css.includes('fill: #3D4048;'));
   assert.ok(css.includes('fill: var(--text-primary);'));
 
-  assert.ok(contrastRatio('#E8EEF5', '#101920') >= 14.0);
-  assert.ok(contrastRatio('#E8EEF5', '#394859') >= 7.0);   // .switch-val LOW
-  assert.ok(contrastRatio('#090C10', '#4CE0FF') >= 10.0);  // .switch-val HIGH
-  assert.ok(contrastRatio('#4CE0FF', '#394859') >= 5.0);   // HIGH vs LOW switch puck
-  assert.ok(contrastRatio('#5C6D81', '#0B1117') >= 3.0);   // LOW puck stroke vs rail
-  assert.ok(contrastRatio('#94A2B3', '#101920') >= 6.0);   // .ruler-label
-  assert.ok(contrastRatio('#94A2B3', '#121820') >= 4.5);
-  assert.ok(contrastRatio('#4CE0FF', '#101920') >= 10.0);
-  assert.ok(contrastRatio('#5C6D81', '#101920') >= 3.0);
-  assert.ok(contrastRatio('#5C6D81', '#121820') >= 3.0);
-  assert.ok(contrastRatio('#4CE0FF', '#5C6D81') >= 3.0);
-  assert.ok(contrastRatio('#5E7087', '#1A222D') >= 3.0);   // --border-ui on --bg-control
-  assert.ok(contrastRatio('#5E7087', '#121820') >= 3.0);   // --border-ui on --bg-panel
-  assert.ok(contrastRatio('#F5A524', '#090C10') >= 9.0);
-  assert.ok(contrastRatio('#FF6B6B', '#121820') >= 5.0);
+  assert.ok(contrastRatio('#F0F2F5', '#050506') >= 16.0);
+  assert.ok(contrastRatio('#F0F2F5', '#3D4048') >= 7.0);   // .switch-val LOW
+  assert.ok(contrastRatio('#000000', '#4CE0FF') >= 10.0);  // .switch-val HIGH
+  assert.ok(contrastRatio('#4CE0FF', '#3D4048') >= 5.0);   // HIGH vs LOW switch puck
+  assert.ok(contrastRatio('#636973', '#060608') >= 3.0);   // LOW puck stroke vs rail
+  assert.ok(contrastRatio('#969BA4', '#050506') >= 6.0);   // .ruler-label
+  assert.ok(contrastRatio('#969BA4', '#0A0A0C') >= 4.5);
+  assert.ok(contrastRatio('#4CE0FF', '#050506') >= 10.0);
+  assert.ok(contrastRatio('#636973', '#050506') >= 3.0);
+  assert.ok(contrastRatio('#636973', '#0A0A0C') >= 3.0);
+  assert.ok(contrastRatio('#4CE0FF', '#636973') >= 3.0);
+  assert.ok(contrastRatio('#636973', '#16161A') >= 3.0);   // --border-ui on --bg-control
+  assert.ok(contrastRatio('#636973', '#0A0A0C') >= 3.0);   // --border-ui on --bg-panel
+  assert.ok(contrastRatio('#F5A524', '#000000') >= 9.0);
+  assert.ok(contrastRatio('#FF6B6B', '#0A0A0C') >= 5.0);
 
   const html = fs.readFileSync(path.join(SRC_DIR, 'index.html'), 'utf8');
   assert.ok(html.includes('viewBox="-18 0 996 576"'), 'circuitSvg viewBox must leave margin for gx=0/36..37 edge detours');
