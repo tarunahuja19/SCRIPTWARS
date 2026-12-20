@@ -1,0 +1,18 @@
+# Judge Notes — LOGSTREAM 50K
+
+I built **LOGSTREAM 50K** in plain HTML, CSS, and JavaScript with zero build step and zero external requests so it opens cleanly straight from `index.html` or any static host. The UI borrows the restraint of matte flight-recorder hardware — flat charcoal surfaces, `1px` hairlines, tabular monospace, and color + glyph + tag severity cues (Okabe-Ito-inspired) — so it stays legible during long sessions without visual clutter.
+
+## Core Architecture
+- **Hard 60-node DOM pool (`virtualizer.js`):** Exactly `60` `.log-row` elements (with `role="gridcell"`) are created once and reused via a single GPU-composited `translate3d` write per frame inside an untransformed `position: sticky` stage. Pairing the pool cap with `max-height: calc(59 * 28px)` (`1652px`) guarantees `<= 60` rows even at `25%` zoom and any fractional `scrollTop % 28`.
+- **Scaling past browser height caps (`virtualizer.js`):** Lists exceeding `MAX_CSS_HEIGHT = 15,000,000px` ratio-map cleanly between physical and virtual coordinates so row #1, middle rows, and the bottom stay aligned without drift.
+- **Sticky auto-scroll without false pauses (`app.js`):** Spacer and stage heights update *before* writing `scrollTop`, and `lastProgrammaticTop` (`±2px`) separates our tail-pin writes from real user scrolls. Clicking a row updates the footer inspector without pausing auto-scroll; only upward wheel, touch drag, scrollbar-track `pointerdown`, or scoped navigation keys detach.
+- **Ring buffer & O(log N) match jumping (`store.js`):** Incoming logs append into a `200,000`-row typed-array ring buffer with lazy prefix compaction (`COMPACT_THRESHOLD = 16,384`). `Next`/`Prev Match` resolves matching IDs inside `filteredSeqs` via `binarySearchUint32`, keeping match jumps exact even under active severity filters or ring eviction.
+
+## Bonus Features Included
+1. **Optional Regex Search + ReDoS Guard:** Keyword search (`indexOf`) is the default. Toggling `.*` enables regex search behind a `120`-char length limit, `2,000`-char per-line scan cap, non-empty match requirement (so zero-length patterns like `a*` never highlight blank rows), a static dangerous-pattern analyzer (rejecting numeric/named backreferences `\k<...>`, decoded `\xHH`/`\uHHHH`/`\0`/`\cX` escapes, nested quantifiers, mixed overlapping classes, exact per-atom/per-group gap intersections, interleaved optional chains, adjacent wide repeats, and 1-char / uniform-char `.*` gaps while keeping common log queries working), and a monotonic `50ms` `performance.now()` abort budget surfaced in an inline `role="alert"` banner.
+2. **60-Second Canvas Fault-Rate Sparkline (`sparkline.js`):** A DPR-aware 60-bin 1Hz `<canvas>` plots solid `ERR` bars alongside a dashed `WRN` polyline (distinguishable without relying solely on hue). Dimensions are cached via `ResizeObserver` (immediately repainting on resize even when paused), and unchanged snapshots skip both redraws and `aria-label` writes.
+
+## Notes on Verification & Scope
+- Because no starter `generator.js` existed in the repo, `src/generator.js` implements a clean swappable contract documented in `src/README.md` (`50,000` initial logs + `25/s` live, including benign XSS test strings rendered safely as text nodes).
+- Automated checks cover `node --test` (`9/9` suites), exhaustive `mod 28` zoom math, WCAG 2.1 AA contrast checks, static hygiene across `.html`/`.css`/`.js`/`.md`, and headless Chrome CDP checks over `file://` (`0` console errors/exceptions/failed requests, `500×700` overflow/clipping check, `500×2200` zoom-cap badge check, and live ReDoS alerts).
+- Static files in `08-submission/site/` match `src/` byte-for-byte via SHA-256 and are ready for static hosting (see `DEPLOY.md`); no live URL has been deployed yet.
