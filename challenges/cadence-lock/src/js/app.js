@@ -3,6 +3,7 @@
 
   const Engine = window.CadenceLock.Engine;
   const Storage = window.CadenceLock.Storage;
+  const Sound = window.CadenceLock.Sound;
 
   const btnTabEnroll = document.getElementById('tab-enroll');
   const btnTabVerify = document.getElementById('tab-verify');
@@ -40,6 +41,8 @@
   const cadenceList = document.getElementById('cadence-bars');
   const historyList = document.getElementById('history-list');
   const btnClearHistory = document.getElementById('btn-clear-history');
+  const btnSoundToggle = document.getElementById('btn-sound-toggle');
+  const soundLabel = document.getElementById('sound-label');
 
   const enrollTracker = Engine.createKeystrokeTracker();
   const verifyTracker = Engine.createKeystrokeTracker();
@@ -152,6 +155,7 @@
     inputEl.addEventListener('paste', function (event) {
       event.preventDefault();
       tracker.recordPasteBlocked();
+      Sound.playBlocked();
       updateHygieneLine(hygieneEl, tracker);
       showAlert('Clipboard paste is blocked — type the passphrase manually to capture real rhythm.', false);
     });
@@ -159,6 +163,7 @@
     inputEl.addEventListener('drop', function (event) {
       event.preventDefault();
       tracker.recordPasteBlocked();
+      Sound.playBlocked();
       updateHygieneLine(hygieneEl, tracker);
       showAlert('Drag-and-drop text is blocked — type the passphrase manually.', false);
     });
@@ -167,6 +172,7 @@
       if (event.inputType === 'insertFromPaste' || event.inputType === 'insertFromDrop') {
         event.preventDefault();
         tracker.recordPasteBlocked();
+        Sound.playBlocked();
         updateHygieneLine(hygieneEl, tracker);
         showAlert('Paste/drop input is blocked — manual typing required.', false);
       }
@@ -174,7 +180,18 @@
 
     inputEl.addEventListener('keydown', function (event) {
       if (event.key === 'Enter') return;
-      tracker.recordKeydown(event, inputEl.selectionStart, inputEl.selectionEnd, performance.now());
+      // Capture high-resolution timing FIRST so audio never perturbs deltas
+      const res = tracker.recordKeydown(event, inputEl.selectionStart, inputEl.selectionEnd, performance.now());
+      if (res.action === 'recorded') {
+        Sound.playKey(event.key);
+      } else if (
+        res.action === 'backspace' ||
+        res.action === 'backspace-range' ||
+        res.action === 'delete' ||
+        res.action === 'delete-range'
+      ) {
+        Sound.playBackspace();
+      }
       updateHygieneLine(hygieneEl, tracker);
     });
 
@@ -431,6 +448,7 @@
       enrollSamples = [];
       lastAttempt = null;
       enrollFeedback.textContent = 'Profile enrolled across 3 repetitions. Switch to Unlock to test your cadence.';
+      Sound.playChime('unlock');
       updateEnrollUi();
       updateProfileUi();
       setTab('verify');
@@ -439,6 +457,7 @@
 
     enrollFeedback.textContent =
       'Captured repetition ' + enrollSamples.length + ' of ' + Engine.ENROLL_REPS + '. Keep typing naturally.';
+    Sound.playChime('rep');
     updateEnrollUi();
     enrollInput.focus();
   }
@@ -458,6 +477,12 @@
       textMatched
     };
     evaluateAttempt(true);
+    if (!textMatched) {
+      Sound.playChime('denied');
+    } else {
+      const check = Engine.scoreIntervals(profile.expected, actualIntervals, tolerancePct, activeMode);
+      Sound.playChime(check.granted ? 'unlock' : 'denied');
+    }
 
     verifyInput.value = '';
     verifyTracker.reset();
@@ -483,6 +508,7 @@
     enrollTracker.reset();
     verifyTracker.reset();
     Storage.clearProfile();
+    enrollFeedback.textContent = '';
     verdictOutput.className = 'verdict-card is-idle';
     verdictTag.textContent = 'AWAITING ATTEMPT';
     verdictScore.textContent = '--%';
@@ -506,7 +532,14 @@
     if (lastAttempt) evaluateAttempt(false);
   }
 
+  function updateSoundUi() {
+    const on = Sound.isEnabled();
+    btnSoundToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundLabel.textContent = on ? 'sound on' : 'sound off';
+  }
+
   function init() {
+    Sound.init();
     const loaded = Storage.loadProfile();
     if (loaded.status === 'ok' && loaded.profile) {
       profile = loaded.profile;
@@ -536,7 +569,12 @@
       Storage.clearHistory();
       renderHistory();
     });
+    btnSoundToggle.addEventListener('click', function () {
+      Sound.toggle();
+      updateSoundUi();
+    });
 
+    updateSoundUi();
     updateTolerance();
     updateEnrollUi();
     updateProfileUi();
@@ -551,6 +589,7 @@
           enrollReps: enrollSamples.length,
           mode: activeMode,
           tolerance: tolerancePct,
+          soundEnabled: Sound.isEnabled(),
           verdictText: verdictTag.textContent,
           scoreText: verdictScore.textContent,
           historyCount: attemptHistory.length,

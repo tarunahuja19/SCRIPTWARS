@@ -7,6 +7,7 @@ const path = require('node:path');
 
 const Engine = require('../src/js/engine.js');
 const Storage = require('../src/js/storage.js');
+const Sound = require('../src/js/sound.js');
 
 const SRC_DIR = path.resolve(__dirname, '../src');
 
@@ -144,7 +145,7 @@ test('localStorage persistence validates profile and last-5 attempt history clea
 });
 
 test('static hygiene: zero external URLs/libs, semantic HTML5 tags, performance.now(), zero unsafe sinks', () => {
-  const files = ['index.html', 'styles.css', 'js/engine.js', 'js/storage.js', 'js/app.js'];
+  const files = ['index.html', 'styles.css', 'js/engine.js', 'js/storage.js', 'js/sound.js', 'js/app.js'];
   for (const rel of files) {
     const content = fs.readFileSync(path.join(SRC_DIR, rel), 'utf8');
     const scrubbed = content.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '');
@@ -201,4 +202,24 @@ test('Cozy Light Mist palette meets WCAG 2.1 AA contrast', () => {
     const r = contrast(fg, bgCol);
     assert.ok(r >= min, label + ' contrast ' + r.toFixed(2) + ' < ' + min);
   }
+});
+
+test('Sound module toggles preference cleanly and safely no-ops without AudioContext', () => {
+  const mem = new Map();
+  const mockStore = {
+    setItem(k, v) { mem.set(k, v); },
+    getItem(k) { return mem.has(k) ? mem.get(k) : null; }
+  };
+  assert.equal(Sound.init(mockStore), true);
+  assert.equal(Sound.isEnabled(), true);
+  Sound.playKey('t');
+  Sound.playKey(' ');
+  Sound.playBackspace();
+  Sound.playBlocked();
+  Sound.playChime('unlock');
+  assert.equal(Sound.toggle(mockStore), false);
+  assert.equal(mem.get(Sound.SOUND_KEY), 'off');
+  assert.equal(Sound.init(mockStore), false);
+  assert.equal(Sound.setEnabled(true, mockStore), true);
+  assert.equal(mem.get(Sound.SOUND_KEY), 'on');
 });

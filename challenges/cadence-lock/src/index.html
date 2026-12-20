@@ -12,6 +12,18 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="ambient-blob blob-sage"></span>
+      <span class="ambient-blob blob-honey"></span>
+      <span class="ambient-blob blob-rose"></span>
+      <span class="ambient-blob blob-cloud"></span>
+      <span class="ambient-shape shape-pill-a"></span>
+      <span class="ambient-shape shape-pill-b"></span>
+      <span class="ambient-shape shape-dot-a"></span>
+      <span class="ambient-shape shape-dot-b"></span>
+      <span class="ambient-shape shape-ring-a"></span>
+    </div>
+
     <main class="cozy-shell">
       <header class="cozy-header">
         <div class="brand-group">
@@ -50,6 +62,20 @@
         </div>
 
         <div class="header-meta">
+          <button
+            id="btn-sound-toggle"
+            class="ghost-pill sound-pill"
+            type="button"
+            aria-pressed="true"
+            title="Toggle cute typing sounds"
+          >
+            <svg class="sound-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3.5 7.5h3l3.8-3.2a.7.7 0 0 1 1.2.5v10.4a.7.7 0 0 1-1.2.5L6.5 12.5h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" fill="currentColor" />
+              <path class="sound-wave" d="M14 7.2a4 4 0 0 1 0 5.6M16.3 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path class="sound-mute-x" d="M14 8l4 4m0-4l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span id="sound-label">sound on</span>
+          </button>
           <span id="profile-badge" class="status-pill">no profile</span>
           <button id="btn-reset-profile" class="ghost-pill" type="button" hidden>reset</button>
         </div>
@@ -57,7 +83,9 @@
 
       <div id="alert-banner" class="alert-banner" role="alert" hidden></div>
 
-      <section id="panel-enroll" class="stage-section" role="tabpanel" aria-labelledby="tab-enroll">
+      <div class="workspace-grid">
+        <div class="workspace-main">
+          <section id="panel-enroll" class="stage-section" role="tabpanel" aria-labelledby="tab-enroll">
         <div class="control-strip">
           <div class="strip-group">
             <span class="strip-label">repetition</span>
@@ -173,32 +201,35 @@
           <span id="verdict-score" class="verdict-score">--%</span>
         </output>
       </section>
+        </div>
 
-      <div class="insights-grid">
-        <section class="soft-card" aria-label="Expected versus actual cadence bars">
-          <div class="card-head">
-            <h2 class="card-title">cadence bars</h2>
-            <div class="legend-row">
-              <span><span class="swatch-exp"></span>expected</span>
-              <span><span class="swatch-hit"></span>match</span>
-              <span><span class="swatch-miss"></span>drift</span>
+        <aside class="insights-grid" aria-label="Cadence telemetry and history">
+          <section class="soft-card" aria-label="Expected versus actual cadence bars">
+            <div class="card-head">
+              <h2 class="card-title">cadence bars</h2>
+              <div class="legend-row">
+                <span><span class="swatch-exp"></span>expected</span>
+                <span><span class="swatch-hit"></span>match</span>
+                <span><span class="swatch-miss"></span>drift</span>
+              </div>
             </div>
-          </div>
-          <ul id="cadence-bars" class="cadence-list"></ul>
-        </section>
+            <ul id="cadence-bars" class="cadence-list"></ul>
+          </section>
 
-        <section class="soft-card" aria-label="Recent unlock attempt history">
-          <div class="card-head">
-            <h2 class="card-title">recent attempts</h2>
-            <button id="btn-clear-history" class="ghost-pill ghost-pill-sm" type="button" disabled>clear</button>
-          </div>
-          <ul id="history-list" class="history-list"></ul>
-        </section>
+          <section class="soft-card" aria-label="Recent unlock attempt history">
+            <div class="card-head">
+              <h2 class="card-title">recent attempts</h2>
+              <button id="btn-clear-history" class="ghost-pill ghost-pill-sm" type="button" disabled>clear</button>
+            </div>
+            <ul id="history-list" class="history-list"></ul>
+          </section>
+        </aside>
       </div>
     </main>
 
     <script defer src="js/engine.js"></script>
     <script defer src="js/storage.js"></script>
+    <script defer src="js/sound.js"></script>
     <script defer src="js/app.js"></script>
   </body>
 </html>
