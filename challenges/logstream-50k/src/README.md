@@ -2,7 +2,7 @@
 
 Pure Vanilla HTML, CSS, and JavaScript browser log inspector that loads **50,000 initial server logs** and streams **25 new logs/second** indefinitely inside a **fixed 60-node `.log-row` DOM pool** — zero frameworks, zero external CDNs, zero web-font downloads, zero gradients or glassmorphism.
 
-Visual direction: **Flight Recorder** (`C2`) — warm matte charcoal hardware surfaces (`#12110F` / `#191714` / `#0D0C0A`), monospace `tabular-nums`, `1px` hairline structural grid, Okabe-Ito-inspired severity quartet with glyph + tag cues, inspired by Awwwards references *Terminal Industries* (SOTD Sep 3, 2025) and *Monospace* (HM Feb 4, 2025).
+Visual direction: **Minimalist True-Black OLED Terminal** — pure black chassis (`#000000`), whisper-elevated `#0A0A0B` bordered KPI & toolbar boxes, deep `#050506` log tape, monochrome inverted white primary controls (`#F4F4F5` / `#000000`), crisp hairline dividers (`#242429` / `#72727E`), enhanced 52px `<canvas>` fault-rate chart (coral capped ERR bars + filled/dashed amber WRN curve w/ `-60s/-30s/now` ticks), and Okabe-Ito-inspired severity quartet — zero gradients, zero glassmorphism, zero shadows (`AC-11` & `AC-12` PASS).
 
 ## Quick Start
 
@@ -29,7 +29,7 @@ node --test challenges/logstream-50k/tests/logstream.test.cjs
 | `generator.js` | Swappable `LogGenerator` emitting `50,000` initial + `25/s` live server logs (including benign XSS test payloads). |
 | `store.js` | `200,000`-row typed-array ring buffer (`Uint8Array`, `Float64Array`, `Uint32Array`), lazy prefix compaction, O(log N) binary search, safe Regex/ReDoS guard + 50ms timeout, 60-bin 1Hz sparkline counts. |
 | `virtualizer.js` | Fixed `POOL_CAP = 60` `.log-row` DOM pool, `getVisibleRange`, scaled `scrollHeight` ratio-mapping (`MAX_CSS_HEIGHT = 15,000,000`), XSS-safe `<mark>` highlight fragments. |
-| `sparkline.js` | DPR-aware 60-bin 1Hz `<canvas>` rendering solid `ERR` bars (`#FF703D`) and dashed `WRN` polyline (`#F2B830`) with `aria-label` telemetry summary. |
+| `sparkline.js` | DPR-aware 60-bin 1Hz `<canvas>` (`52px`) plotting peak-capped coral `ERR` bars (`#FF6B5E`), translucent area-filled dashed amber `WRN` curve (`#F5C451`) w/ live terminal dot, 15s grid ticks, `-60s / -30s / now` marks, and `aria-label` telemetry summary. |
 | `app.js` | `requestAnimationFrame`-batched rendering, sticky auto-scroll state machine, passive intent listeners, scoped keyboard shortcuts, row inspector (without pausing auto-scroll). |
 
 ## JSON Log Entry Schema & Swappable `generator.js` Contract
@@ -135,16 +135,13 @@ Two independent hard guarantees enforce the cap:
 
 ## Screenshots
 
-### 1. Initial Live Stream (`50,040` logs, `28 / 60` pool slots active, `LIVE` sticky auto-scroll)
-![LOGSTREAM 50K live virtualized terminal at 1440x900](docs/screenshots/live-terminal.png)
+### 1. Minimalist True-Black Live Stream (`50,020` logs, `23 / 60` pool slots active, `LIVE`)
+![LOGSTREAM 50K minimalist true-black live terminal at 1440x820](docs/screenshots/terminal-live.png)
 
-### 2. Filtered `ERROR` + Active Keyword Match & `Jump to Latest (+3)` Pill
-![LOGSTREAM 50K filtered ERROR stream with active timeout highlight and Jump to Latest pill](docs/screenshots/filtered-match.png)
+### 2. Detached Keyword Search (`timeout` highlighted), Selected Row Inspector & `Jump to Latest (+18)` Pill
+![LOGSTREAM 50K detached keyword search with Jump to Latest pill and selected row inspector](docs/screenshots/terminal-search.png)
 
-### 3. ReDoS Alert Banner (`a+((?:a|b))a+$`) & Selected Row Inspector (Auto-Scroll Stays `LIVE`)
-![LOGSTREAM 50K ReDoS inline alert banner and selected ERROR row in footer inspector](docs/screenshots/regex-alert-inspector.png)
-
-*All three screenshots were captured directly from `src/index.html` over `file://` in headless Chrome (`1440×900`) via Chrome DevTools Protocol (`0` console errors, `0` uncaught exceptions, `0` failed requests).*
+*Captured directly in headless Chrome (`1440×820`) via Chrome DevTools Protocol (`0` console errors, `0` uncaught exceptions, `0` failed requests; `file://` verified cleanly at `60` DOM rows).*
 
 ## Deployment
 

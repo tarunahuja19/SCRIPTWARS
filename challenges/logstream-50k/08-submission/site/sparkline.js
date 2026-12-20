@@ -9,11 +9,13 @@
   'use strict';
 
   var COLORS = {
-    bg: '#0D0C0A',
-    grid: '#2E2A25',
-    err: '#FF703D',
-    wrn: '#F2B830',
-    label: '#A69D8E'
+    bg: '#050506',
+    grid: '#242429',
+    err: '#FF6B5E',
+    errCap: '#FFB4AC',
+    wrn: '#F5C451',
+    wrnFill: 'rgba(245, 196, 81, 0.14)',
+    label: '#94949E'
   };
 
   function create(canvas) {
@@ -129,63 +131,120 @@
 
       var w = cssW;
       var h = cssH;
-      var padTop = 6;
-      var padBottom = 5;
-      var padLeft = 4;
-      var padRight = Math.max(28, String(maxBin).length * 7 + 8);
+      var padTop = 7;
+      var padBottom = 13;
+      var padLeft = 8;
+      var padRight = Math.max(30, String(maxBin).length * 7 + 10);
       var plotW = Math.max(1, w - padLeft - padRight);
       var plotH = Math.max(1, h - padTop - padBottom);
+      var baseY = Math.floor(padTop + plotH) + 0.5;
+      var midY = Math.floor(padTop + plotH / 2) + 0.5;
+      var topY = Math.floor(padTop) + 0.5;
 
-      // Clear recessed chassis.
+      // Clear true-black telemetry canvas.
       ctx.fillStyle = COLORS.bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle hairline baseline & mid-grid (decorative only).
+      // Subtle hairline horizontal gridlines + 15s vertical ticks.
       ctx.strokeStyle = COLORS.grid;
       ctx.lineWidth = 1;
       ctx.setLineDash([]);
       ctx.beginPath();
-      ctx.moveTo(padLeft, Math.floor(padTop + plotH) + 0.5);
-      ctx.lineTo(padLeft + plotW, Math.floor(padTop + plotH) + 0.5);
-      ctx.moveTo(padLeft, Math.floor(padTop + plotH / 2) + 0.5);
-      ctx.lineTo(padLeft + plotW, Math.floor(padTop + plotH / 2) + 0.5);
+      ctx.moveTo(padLeft, baseY);
+      ctx.lineTo(padLeft + plotW, baseY);
       ctx.stroke();
 
-      // ERR series: solid vermilion bars.
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padLeft, midY);
+      ctx.lineTo(padLeft + plotW, midY);
+      ctx.moveTo(padLeft, topY);
+      ctx.lineTo(padLeft + plotW, topY);
+      var quarterCount = 4;
+      for (var q = 0; q <= quarterCount; q++) {
+        var qx = Math.floor(padLeft + (plotW * q) / quarterCount) + 0.5;
+        ctx.moveTo(qx, topY);
+        ctx.lineTo(qx, baseY);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
       var step = plotW / Math.max(1, bins);
-      var barW = Math.max(1, Math.floor(step) - 1);
-      ctx.fillStyle = COLORS.err;
+
+      // WRN soft translucent area fill beneath polyline for crisp depth without CSS gradients.
+      ctx.fillStyle = COLORS.wrnFill;
+      ctx.beginPath();
+      ctx.moveTo(padLeft + step * 0.5, baseY);
+      for (var a = 0; a < bins; a++) {
+        var av = snapshot.wrn[a];
+        var ax = padLeft + a * step + step * 0.5;
+        var ay = padTop + plotH - (av / maxBin) * plotH;
+        ctx.lineTo(ax, ay);
+      }
+      ctx.lineTo(padLeft + (bins - 1) * step + step * 0.5, baseY);
+      if (typeof ctx.closePath === 'function' && typeof ctx.fill === 'function') {
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // ERR series: sleek coral bars with crisp peak cap ticks.
+      var barW = Math.max(2, Math.floor(step) - 2);
       for (var i = 0; i < bins; i++) {
         var ev = snapshot.err[i];
         if (ev <= 0) continue;
         var bh = Math.max(2, Math.round((ev / maxBin) * plotH));
-        var bx = Math.round(padLeft + i * step);
-        ctx.fillRect(bx, padTop + plotH - bh, barW, bh);
+        var bx = Math.round(padLeft + i * step + (step - barW) * 0.5);
+        var by = padTop + plotH - bh;
+        ctx.fillStyle = COLORS.err;
+        ctx.fillRect(bx, by, barW, bh);
+        ctx.fillStyle = COLORS.errCap;
+        ctx.fillRect(bx, by, barW, 1);
       }
 
-      // WRN series: dashed amber polyline (color-blind distinct from solid bars).
+      // WRN series: dashed amber polyline + live terminal dot (colorblind distinct from bars).
       ctx.strokeStyle = COLORS.wrn;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 3]);
       ctx.beginPath();
+      var lastWx = padLeft;
+      var lastWy = baseY;
       for (var j = 0; j < bins; j++) {
         var wv = snapshot.wrn[j];
         var wx = padLeft + j * step + step * 0.5;
         var wy = padTop + plotH - (wv / maxBin) * plotH;
         if (j === 0) ctx.moveTo(wx, wy);
         else ctx.lineTo(wx, wy);
+        lastWx = wx;
+        lastWy = wy;
       }
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Scale annotations.
+      ctx.fillStyle = COLORS.wrn;
+      if (typeof ctx.arc === 'function' && typeof ctx.fill === 'function') {
+        ctx.beginPath();
+        ctx.arc(lastWx, lastWy, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(Math.round(lastWx - 2), Math.round(lastWy - 2), 4, 4);
+      }
+
+      // Crisp Y-axis peak & zero labels + X-axis time marks.
       ctx.fillStyle = COLORS.label;
-      ctx.font = '10px "Cascadia Mono", Consolas, monospace';
+      ctx.font = '9.5px "Cascadia Mono", Consolas, monospace';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'top';
-      ctx.fillText(String(maxBin), w - 3, 2);
+      ctx.fillText(String(maxBin), w - 4, 3);
       ctx.textBaseline = 'bottom';
-      ctx.fillText('0', w - 3, h - 2);
+      ctx.fillText('0', w - 4, padTop + plotH + 1);
+
+      ctx.textBaseline = 'bottom';
+      ctx.textAlign = 'left';
+      ctx.fillText('-60s', padLeft, h - 1);
+      ctx.textAlign = 'center';
+      ctx.fillText('-30s', padLeft + plotW / 2, h - 1);
+      ctx.textAlign = 'right';
+      ctx.fillText('now', padLeft + plotW, h - 1);
     }
 
     function destroy() {

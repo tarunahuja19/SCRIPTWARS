@@ -46,3 +46,10 @@
 15. **`src/sparkline.js`:** Repainted cached snapshot inside `ResizeObserver` when `resize()` changes backing store dimensions (prevents blank canvas while stream is paused) and guarded callback with `destroyed`.
 16. **`src/app.js`:** Captured `prevPhys` *before* mutating `el.spacer.style.height` in `flushRender()` so detached filter-shrink auto-clamping re-pins to `LIVE` on frame 1 (instead of flashing `DETACHED` for a frame); cleared `state.lastCopyTimer` inside `selectRow()`; broadened `contenteditable` check in `isFormControl()` to include `""` and `"plaintext-only"`.
 17. **`src/styles.css`:** Added `border-right: 10px solid var(--bg-surface)` on `.col-header` so `#log-col-header` matches `#log-viewport`'s `10px` vertical scrollbar gutter, giving `0px` horizontal drift across all 5 columns at both `1440×900` and `500×700` scrolled fully right.
+
+
+## v2 Minimalist True-Black OLED Redesign
+- **Palette:** True black `#000000` chassis, `#0A0A0B` separated bordered KPI/toolbar cards, `#050506` log tape, `#242429` hairlines, `#72727E` interactive borders (`>= 3.54:1` across all 7 surfaces), inverted monochrome `#F4F4F5` / `#000000` primary CTA buttons, zero gradients/glassmorphism/shadows (`AC-11` PASS).
+- **Header & Layout:** Sleek `52px` pure-black top bar with rounded monochrome icon, `50K` pill, `LIVE`/`PAUSED`/`DETACHED` status pills, `25 / SEC` capsule, rounded `Pause`/`Clear`, 4 separated KPI cards, framed rounded tape container, and refined inspector strip.
+- **Fault Rate Graph (`sparkline.js`):** Upgraded to `52px` with dotted horizontal + 15s vertical gridlines, soft amber area fill beneath the dashed WRN curve + terminal dot, peak-capped coral ERR bars, right-aligned Y-axis labels, and `-60s / -30s / now` X-axis marks (with safe optional guards for minimal Node canvas mocks).
+- **Prior Challenges Untouched:** `gatecraft-lite/`, `portaltab/`, `pixel-replay/`, and `cadence-lock/` remain unchanged.

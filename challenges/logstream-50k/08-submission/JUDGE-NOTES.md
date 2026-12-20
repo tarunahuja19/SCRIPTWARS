@@ -1,6 +1,6 @@
 # Judge Notes — LOGSTREAM 50K
 
-I built **LOGSTREAM 50K** in plain HTML, CSS, and JavaScript with zero build step and zero external requests so it opens cleanly straight from `index.html` or any static host. The UI borrows the restraint of matte flight-recorder hardware — flat charcoal surfaces, `1px` hairlines, tabular monospace, and color + glyph + tag severity cues (Okabe-Ito-inspired) — so it stays legible during long sessions without visual clutter.
+I built **LOGSTREAM 50K** in plain HTML, CSS, and JavaScript with zero build step and zero external requests so it opens cleanly straight from `index.html` or any static host. The UI uses a minimalist true-black OLED palette (`#000000` chassis, `#0A0A0B` bordered KPI & toolbar boxes, `#050506` log tape, monochrome inverted white primary controls, rounded status/filter pills, and a 52px `<canvas>` fault-rate graph with peak-capped ERR bars, filled/dashed WRN curve, and `-60s/-30s/now` ticks) — zero gradients, zero glassmorphism, zero shadows — keeping `AC-11` and `AC-12` WCAG 2.1 AA passing cleanly.
 
 ## Core Architecture
 - **Hard 60-node DOM pool (`virtualizer.js`):** Exactly `60` `.log-row` elements (with `role="gridcell"`) are created once and reused via a single GPU-composited `translate3d` write per frame inside an untransformed `position: sticky` stage. Pairing the pool cap with `max-height: calc(59 * 28px)` (`1652px`) guarantees `<= 60` rows even at `25%` zoom and any fractional `scrollTop % 28`.

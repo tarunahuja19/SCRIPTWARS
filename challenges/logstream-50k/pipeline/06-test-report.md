@@ -37,3 +37,10 @@
 - **Unverified:** Native Chromium browser UI zoom slider (verified via `500×2200` viewport height override), multi-minute Chrome DevTools heap snapshot profiling, and non-Chromium browsers (Firefox/Safari/Edge).
 - **Note on `a*`:** On 50,000 log rows, zero-length regexes such as `a*` or `\d*` trip the `50ms` budget guard cleanly (`~51.7ms`, `matchLen: 0`) because index `0` returns `""` and forces per-char fallback scanning on non-matching lines.
 - **Not Deployed:** No live URL deployed or pushed to git (branch switching/pushing held per task instructions).
+
+
+## v2 Minimalist True-Black OLED Redesign Verification
+- `node --check challenges/logstream-50k/src/sparkline.js`: exit `0`.
+- `node --test challenges/logstream-50k/tests/logstream.test.cjs`: **9/9 PASS** (`1598.0ms`, incl. `AC-11` zero gradients/glass/shadows and `AC-12` full selector WCAG 2.1 AA audit; zero tests weakened).
+- Live Headless Chrome CDP (`1440×820` + `480×800` + `file://`): `LIVE` (`total: 50,020`, `domRows: 60`, `sparkH: 50`), `DETACHED` (`domRows: 60`, `jumpVisible: true`, `matchReadout: "669 rows"`), `NARROW_480` (`scrollW: 480 === innerW: 480`), `FILE_DOM_ROWS: 60`, `CONSOLE_ERRORS: []`, `EXCEPTIONS: []`, `FAILED_REQS: []`.
+- Visual inspection of `terminal-live.png` and `terminal-search.png` verified pure-black obsidian polish, crisp bordered cards, upgraded fault-rate chart, clean header & pill controls, zero overlap.

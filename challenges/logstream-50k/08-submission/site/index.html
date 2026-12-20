@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LOGSTREAM 50K — Virtualized Telemetry Terminal</title>
   <meta name="description" content="Zero-jank virtualized browser log inspector rendering 50,000 initial server logs plus 25 live logs/second inside a hard 60-node DOM pool.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%2312110F'/%3E%3Crect x='3' y='5' width='18' height='3' fill='%23F2B830'/%3E%3Crect x='3' y='10.5' width='12' height='3' fill='%2332C7A1'/%3E%3Crect x='3' y='16' width='15' height='3' fill='%23FF703D'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000000' stroke='%2372727E' stroke-width='1.5'/%3E%3Crect x='4' y='6' width='16' height='2.5' rx='1' fill='%23F4F4F5'/%3E%3Crect x='4' y='10.75' width='10' height='2.5' rx='1' fill='%234ADEA8'/%3E%3Crect x='4' y='15.5' width='13' height='2.5' rx='1' fill='%23FF6B5E'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script defer src="generator.js"></script>
   <script defer src="store.js"></script>
@@ -17,13 +17,13 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="brand">
-        <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="1" y="1" width="22" height="22" rx="2" fill="#0D0C0A" stroke="#7D7466" stroke-width="2"></rect>
-          <rect x="4" y="6" width="16" height="2.5" fill="#F2B830"></rect>
-          <rect x="4" y="11" width="10" height="2.5" fill="#32C7A1"></rect>
-          <rect x="4" y="16" width="13" height="2.5" fill="#FF703D"></rect>
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" rx="5" fill="#0A0A0B" stroke="#72727E" stroke-width="1.5"></rect>
+          <rect x="5" y="6.5" width="14" height="2.2" rx="1" fill="#F4F4F5"></rect>
+          <rect x="5" y="10.9" width="9" height="2.2" rx="1" fill="#4ADEA8"></rect>
+          <rect x="5" y="15.3" width="11.5" height="2.2" rx="1" fill="#FF6B5E"></rect>
         </svg>
-        <h1 class="brand-title">LOGSTREAM<span class="brand-sep">//</span>50K</h1>
+        <h1 class="brand-title">LOGSTREAM<span class="brand-pill">50K</span></h1>
         <span class="brand-sub">FLIGHT RECORDER</span>
       </div>
 
@@ -67,7 +67,7 @@
             </span>
             <span id="sparkline-summary" class="spark-summary">60s  ERR 0  WRN 0</span>
           </div>
-          <canvas id="sparkline-canvas" class="spark-canvas" width="320" height="40" role="img" aria-label="60-second error and warning rate sparkline"></canvas>
+          <canvas id="sparkline-canvas" class="spark-canvas" width="420" height="52" role="img" aria-label="60-second error and warning rate sparkline"></canvas>
         </div>
       </section>
 
