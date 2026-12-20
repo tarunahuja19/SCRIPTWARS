@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixelReplay — 16×16 Riso Print Studio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23162925'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23FF7A63'/%3E%3Crect x='12' y='4' width='8' height='8' fill='%23F0BE45'/%3E%3Crect x='4' y='12' width='8' height='8' fill='%2366B3FF'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23F4EFE3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <header class="studio-header">
+        <div class="brand-wrap">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" fill="#101F1C" stroke="#688A81" stroke-width="1" />
+            <rect x="4" y="4" width="8" height="8" fill="#FF7A63" />
+            <rect x="12" y="4" width="8" height="8" fill="#F0BE45" />
+            <rect x="4" y="12" width="8" height="8" fill="#66B3FF" />
+            <rect x="12" y="12" width="8" height="8" fill="#F4EFE3" />
+          </svg>
+          <div>
+            <h1 class="brand-title">PixelReplay</h1>
+            <div class="brand-sub">16&times;16 Riso Print Studio</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-export" class="btn" type="button">Export PNG</button>
+          <button id="btn-clear" class="btn" type="button">Clear Board</button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="status-banner" role="alert" hidden></div>
+
+      <main class="studio-main">
+        <aside class="panel" aria-label="Drawing tools and replay controls">
+          <section>
+            <h2 class="section-label">Tools</h2>
+            <div class="tool-row" role="group" aria-label="Drawing tool">
+              <button id="tool-brush" class="btn" type="button" aria-pressed="true">Brush</button>
+              <button id="tool-eraser" class="btn" type="button" aria-pressed="false">Eraser</button>
+              <button id="tool-fill" class="btn" type="button" aria-pressed="false">Fill</button>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-label">Ink Palette</h2>
+            <div class="color-row">
+              <span id="active-swatch" class="active-swatch" aria-hidden="true"></span>
+              <span id="active-hex" class="active-hex">#C83E2B</span>
+              <input
+                id="color-picker"
+                class="color-picker"
+                type="color"
+                value="#c83e2b"
+                aria-label="Custom ink color picker"
+              />
+            </div>
+            <div id="palette-grid" class="palette-grid" role="group" aria-label="Preset swatches"></div>
+          </section>
+
+          <section>
+            <h2 class="section-label">History</h2>
+            <div class="history-actions">
+              <button id="btn-undo" class="btn" type="button">Undo</button>
+              <button id="btn-redo" class="btn" type="button">Redo</button>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-label">Time-Lapse Replay</h2>
+            <div class="speed-row" role="group" aria-label="Replay speed">
+              <button class="btn speed-btn" type="button" data-speed="1" aria-pressed="true">1&times;</button>
+              <button class="btn speed-btn" type="button" data-speed="2" aria-pressed="false">2&times;</button>
+              <button class="btn speed-btn" type="button" data-speed="4" aria-pressed="false">4&times;</button>
+            </div>
+            <div class="replay-actions">
+              <button id="btn-replay" class="btn btn-primary" type="button">Replay Artwork</button>
+              <button id="btn-stop-replay" class="btn btn-stop" type="button" hidden>Stop Replay</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="stage-panel" aria-label="16 by 16 pixel proof sheet">
+          <div class="stage-top">
+            <span class="section-label" style="margin: 0">Archival Proof Sheet &middot; Pure DOM Grid</span>
+            <span id="coord-readout" class="coord-readout">X --  Y --</span>
+          </div>
+
+          <div class="proof-frame">
+            <div
+              id="pixel-grid"
+              class="pixel-grid"
+              role="grid"
+              aria-label="16 by 16 interactive pixel grid"
+              aria-rowcount="16"
+              aria-colcount="16"
+            ></div>
+          </div>
+
+          <div class="replay-progress" aria-hidden="true">
+            <div id="replay-progress-bar" class="replay-progress-bar"></div>
+          </div>
+
+          <div class="stats-bar" aria-label="Canvas and history metrics">
+            <div class="stat-box">
+              <span class="stat-key">Pixels</span>
+              <span id="stat-pixels" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-key">Undo Depth</span>
+              <span id="stat-undo" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-key">Redo Depth</span>
+              <span id="stat-redo" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-key">Replay Log</span>
+              <span id="stat-replay" class="stat-val">0</span>
+            </div>
+          </div>
+
+          <div class="shortcut-note">
+            <span>B: Brush &middot; E: Eraser &middot; G: Fill &middot; Ctrl+Z / Ctrl+Y: Undo / Redo &middot; Space: Replay</span>
+            <span id="toast-live" class="toast-live" aria-live="polite"></span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script defer src="js/constants.js"></script>
+    <script defer src="js/history.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/exporter.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>

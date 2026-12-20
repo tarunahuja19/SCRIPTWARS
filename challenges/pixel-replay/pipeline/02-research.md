@@ -1,0 +1,21 @@
+# 02 — Research Findings (`RES-01..RES-06`)
+
+- **`RES-01` — Awwwards Craft, Risograph & Pixel Studio Inspiration:**
+  - *Palet / Bespoke Ceramic Tiles* (bold minimal tile-grid craft), *Con.Creta Ceramics* (HM, clean tactile product framing), *Claude on Mars* (risograph print aesthetics), *1 bit Pixel Art Dev Portfolio* (Console-Buche, minimalist pixel craft), *Arcade by Griflan* (restrained stark color blocking).
+  - Grounding redirect URLs from `search_web`:
+    - `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEp7m9UV4Ngfha-7UZ1ZNsVxTfwoHWeWllXSjsLMvdwrh3xOgH4DbbOOwbz8evv2oEaELcJKMhq8Jlq8-tKQOr4w41aIF4bREOBxXufLt2jJaT-jqq4ddiBYaVYgWfsEieljpk6gbkofKKnNHWnLS-OQ4=`
+    - `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGR4z2bjgyANu2BWcwv8N6qYgzVpoc8a7jEx6QH6FcXTLuTRUqDj0y9-6tJ6LKaI1w9yK_lzaOKZs0bGS4inNFEN5VDNwlDNR5H5bdIJcFMZjZDV1i17SCKAbnlbMO9lkFbyoy4D4E0mnUvDCVk8rKN_KQNAAf7agUSKLLmrjh1cOra`
+    - `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgQ9EMhbCE0HimZ1LIKSLEJF39VDTXSwR4fdWr8JY7Ep36D0j-RuyhuqSBkdSVZv8R6Sr84cKjSCA354m7YRWc-eE9UPJeRbHcFjPvyCicK2WZ3BcJT-6o3z7b3d8zols3vmZMX1AgCHXgY6nz7vrKj967SpZPXfMr4UZmPGdJrG9rzCI7hkolPWCTpj9nB3xImh-UOMIm4ow=`
+    - `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZjxlY0VQ2e4OLR8FhaEW2_Wq-5dSAq3bs_0TjHhJQvTcGhVvnx2jrN0vEH08UPH34BF3xyF2YPbCZYZc7y4g_vGu8UoQw95sx5iTYKjT2YzbNFDcvE2omPYO6wCM0IQ-e4dJCQ==`
+- **`RES-02` — Distinct Visual Identity vs. Prior 3 Builds:**
+  - Deep pine self-healing cutting mat `#162925` (`ΔE76 = 13.6` vs GateCraft `#0E1012`, `13.3` vs LogStream `#12110F`, `80.9` vs PortalTab `#F4F1EA`) framing an archival proof sheet for the 16×16 pixel tile mosaic, paired with cream ink `#F4EFE3`, risograph coral `#FF7A63`, and ochre `#F0BE45` (`WCAG 2.1 AA`: `11.39–14.82:1` ink, `3.45–4.49:1` borders).
+- **`RES-03` — Delegated CSS Grid Drag-Painting:**
+  - Use `setPointerCapture(e.pointerId)` on the parent `#pixel-grid`, `touch-action: none`, `user-select: none`, and `document.elementFromPoint(e.clientX, e.clientY)` to hit-test cells during fast pointer sweeps (plus bounding-rect index fallback). Attach `window` `pointerup`/`pointercancel` listeners as belt-and-suspenders release cleanup.
+  - Sources: `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuhlKolFnPxBwO5HLSlkVINLHDQEV9m4hfZaxuMNDi9HD62vOiq7a3RF4MaVhtKxCqrv5o5A7wW-eh1GqxYkrEs3BnmAlqVc75mlPT7LkuN0EcmCBlrhEBFHA7dQhYs-OsFhJSyiQKocKQ-bhRQVyF1USj7E520vQ3z97qx5vR`, `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqPFBFQDQzXNXeUw-gRwBgdf6efQ3NpcbyFKLzHSRrAlHDa5Qh3OceRHwPJ11zy0ZQ8LPC-5eTOz7glYUClPc0229SQj9uNdoHJHQJYr2kJ7dN8hXeicNygJKnSI3Xm-qtyAn9TIU_CnrgUJwbyk-d5irwZOTWWFUs9Puh3eni`.
+- **`RES-04` — Crisp Nearest-Neighbor PNG Export:**
+  - Offscreen canvas scaled to `256×256` (`16×`) with `ctx.imageSmoothingEnabled = false`, drawing each non-null cell as a solid `16×16` rect (preserving transparency!), exported via `canvas.toBlob(cb, 'image/png')` + `URL.createObjectURL` + deferred `revokeObjectURL`.
+  - Sources: `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAPkftz4EZWie02k0PDyzbKpN_Tw4k-dU2O3V8rmhw8EqJUo5nZ2IYL1QIjVn57vLiy1owUE_1fJCTpfHucp17tSGH1UiDRmWyFgqPOoq7XXSf57ZyEbQH5_yRT0ZY4ljuF37cITg_hvVCfL-FpXiKXJ9IBZCzxoOVVtj9XzM=`, `https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5ym9x9JoE8d5BB-FNohGSkxRFVuBCDFMVpq1HtgvN1M3VPeLeKc-CBbdrD6TcG-c9jWTgcWpNn86qTNWFhgBgOBP4Gea5Ap9NC5_qAeDhFI5yfcPlWpFHSF_dMqAmnpIpXOKA4cygRVV1Zsi7SSAjHFl7iHgDLCaDDite__AbStewT_QkCeD-40UUxTm8d5SJUHBz`.
+- **`RES-05` — Safe Flood Fill & Persistence:**
+  - Iterative queue/stack 4-connected BFS flood fill (`256` max cells → guaranteed instant, zero recursion overflow). `localStorage` wrapped in `try/catch` handling `QuotaExceededError`/`NS_ERROR_DOM_QUOTA_REACHED`/`SecurityError` + strict schema validation on load.
+- **`RES-06` — Accessibility & Offline Zero-Dep Hygiene:**
+  - System font stack (zero CDN calls), visible focus rings, `aria-pressed` on tool/speed buttons, keyboard navigation/shortcuts (`Ctrl+Z`/`Ctrl+Y`/`Ctrl+Shift+Z`, `B` brush, `E` eraser, `G` fill, `Space` replay toggle), `prefers-reduced-motion` support, inline SVG favicon.
