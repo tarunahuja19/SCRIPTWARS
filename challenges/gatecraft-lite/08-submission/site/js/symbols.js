@@ -57,18 +57,20 @@
       case 'INPUT':
         return [
           { tag: 'path', attrs: { d: 'M 54 24 L 72 24', class: 'sym-lead out-active' } },
-          { tag: 'rect', attrs: { x: '10', y: '13', width: '44', height: '22', rx: '2', class: 'switch-rail' } },
+          { tag: 'rect', attrs: { x: '10', y: '11', width: '44', height: '26', rx: '13', class: 'switch-rail' } },
         ];
       case 'CLOCK':
         return [
           { tag: 'path', attrs: { d: 'M 56 24 L 72 24', class: 'sym-lead out-active' } },
-          { tag: 'path', attrs: { d: 'M 13 28 L 19 28 L 19 16 L 29 16 L 29 28 L 39 28 L 39 16 L 49 16 L 49 28', class: 'sym-wave' } },
+          { tag: 'rect', attrs: { x: '8', y: '10', width: '48', height: '28', rx: '8', class: 'clock-screen' } },
+          { tag: 'path', attrs: { d: 'M 14 25 L 20 25 L 20 16 L 29 16 L 29 25 L 38 25 L 38 16 L 47 16 L 47 25', class: 'sym-wave' } },
         ];
       case 'LED':
         return [
-          { tag: 'path', attrs: { d: 'M 0 24 L 12 24', class: 'sym-lead' } },
-          { tag: 'circle', attrs: { cx: '28', cy: '24', r: '14', class: 'led-bezel' } },
-          { tag: 'circle', attrs: { cx: '28', cy: '24', r: '9.5', class: 'led-lens' } },
+          { tag: 'path', attrs: { d: 'M 0 24 L 11 24', class: 'sym-lead' } },
+          { tag: 'circle', attrs: { cx: '28', cy: '24', r: '15.5', class: 'led-bezel' } },
+          { tag: 'circle', attrs: { cx: '28', cy: '24', r: '11', class: 'led-lens' } },
+          { tag: 'ellipse', attrs: { cx: '24.5', cy: '19.5', rx: '4.2', ry: '2.1', transform: 'rotate(-28 24.5 19.5)', class: 'led-glint' } },
         ];
       default:
         return [];
@@ -137,8 +139,8 @@
           viewBox: '0 0 48 24',
           elements: [
             { tag: 'path', attrs: { d: 'M 33 12 L 46 12', class: 'ico-stroke' } },
-            { tag: 'rect', attrs: { x: '6', y: '5', width: '27', height: '14', rx: '2', class: 'ico-body' } },
-            { tag: 'rect', attrs: { x: '20', y: '7', width: '11', height: '10', rx: '1', class: 'ico-accent' } },
+            { tag: 'rect', attrs: { x: '6', y: '5', width: '27', height: '14', rx: '7', class: 'ico-body' } },
+            { tag: 'circle', attrs: { cx: '25.5', cy: '12', r: '4.5', class: 'ico-accent' } },
           ],
         };
       case 'CLOCK':
@@ -146,8 +148,8 @@
           viewBox: '0 0 48 24',
           elements: [
             { tag: 'path', attrs: { d: 'M 35 12 L 46 12', class: 'ico-stroke' } },
-            { tag: 'rect', attrs: { x: '5', y: '4', width: '30', height: '16', rx: '2', class: 'ico-body' } },
-            { tag: 'path', attrs: { d: 'M 8 15 L 13 15 L 13 9 L 20 9 L 20 15 L 27 15 L 27 9 L 32 9', class: 'ico-accent-stroke' } },
+            { tag: 'rect', attrs: { x: '5', y: '4', width: '30', height: '16', rx: '5', class: 'ico-body' } },
+            { tag: 'path', attrs: { d: 'M 9 15 L 13 15 L 13 9 L 20 9 L 20 15 L 27 15 L 27 9 L 31 9', class: 'ico-accent-stroke' } },
           ],
         };
       case 'LED':

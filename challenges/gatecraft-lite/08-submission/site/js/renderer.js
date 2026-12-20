@@ -219,6 +219,7 @@
   function createRenderer(svgRoot, handlers) {
     const layers = {
       grid: svgEl('g', { id: 'gridLayer', class: 'grid-layer' }),
+      wireShadows: svgEl('g', { id: 'wireShadowsLayer', class: 'wire-shadows-layer' }),
       wires: svgEl('g', { id: 'wiresLayer', class: 'wires-layer' }),
       draft: svgEl('g', { id: 'draftLayer', class: 'draft-layer' }),
       gates: svgEl('g', { id: 'gatesLayer', class: 'gates-layer' }),
@@ -229,6 +230,7 @@
       svgRoot.removeChild(svgRoot.firstChild);
     }
     svgRoot.appendChild(layers.grid);
+    svgRoot.appendChild(layers.wireShadows);
     svgRoot.appendChild(layers.wires);
     svgRoot.appendChild(layers.draft);
     svgRoot.appendChild(layers.gates);
@@ -237,7 +239,7 @@
     const draftPath = svgEl('path', { class: 'wire-draft hidden' });
     layers.draft.appendChild(draftPath);
 
-    const ghostRect = svgEl('rect', { class: 'ghost-plate hidden', rx: '2' });
+    const ghostRect = svgEl('rect', { class: 'ghost-plate hidden', rx: '10' });
     layers.overlay.appendChild(ghostRect);
 
     const wireNodes = new Map();
@@ -245,41 +247,34 @@
 
     function buildGrid() {
       const frag = document.createDocumentFragment();
+      // Minimalist matte PCB perfboard dot-matrix (replaces harsh cross-grid lines)
       for (let gx = 0; gx <= C.GRID_COLS; gx += 1) {
         const x = gx * C.CELL;
-        const isMajor = gx % 4 === 0;
-        frag.appendChild(svgEl('line', {
-          x1: x,
-          y1: 0,
-          x2: x,
-          y2: C.BOARD_HEIGHT,
-          class: isMajor ? 'grid-major' : 'grid-minor',
-        }));
-        if (isMajor && gx > 0 && gx < C.GRID_COLS) {
+        const isMajorX = gx % 4 === 0;
+        if (isMajorX && gx > 0 && gx < C.GRID_COLS) {
           frag.appendChild(svgEl('text', {
-            x: x + 3,
-            y: 10,
-            class: 'ruler-label',
+            x: x,
+            y: 12,
+            class: 'ruler-label ruler-top',
           }, String(gx)));
         }
-      }
-      for (let gy = 0; gy <= C.GRID_ROWS; gy += 1) {
-        const y = gy * C.CELL;
-        const isMajor = gy % 4 === 0;
-        frag.appendChild(svgEl('line', {
-          x1: 0,
-          y1: y,
-          x2: C.BOARD_WIDTH,
-          y2: y,
-          class: isMajor ? 'grid-major' : 'grid-minor',
-        }));
-        if (isMajor && gy > 0 && gy < C.GRID_ROWS) {
-          frag.appendChild(svgEl('text', {
-            x: 3,
-            y: y + 10,
-            class: 'ruler-label',
-          }, String(gy)));
+        for (let gy = 0; gy <= C.GRID_ROWS; gy += 1) {
+          const y = gy * C.CELL;
+          const isMajor = isMajorX && gy % 4 === 0;
+          frag.appendChild(svgEl('circle', {
+            cx: x,
+            cy: y,
+            r: isMajor ? '1.6' : '0.85',
+            class: isMajor ? 'grid-dot-major' : 'grid-dot-minor',
+          }));
         }
+      }
+      for (let gy = 4; gy < C.GRID_ROWS; gy += 4) {
+        frag.appendChild(svgEl('text', {
+          x: -9,
+          y: gy * C.CELL + 3,
+          class: 'ruler-label ruler-left',
+        }, String(gy)));
       }
       layers.grid.appendChild(frag);
     }
@@ -302,7 +297,7 @@
         y: '1',
         width: String(w - 2),
         height: String(h - 2),
-        rx: '2',
+        rx: '10',
         class: 'gate-plate',
       });
       g.appendChild(plate);
@@ -333,16 +328,14 @@
       };
 
       if (gate.type === 'INPUT') {
-        const puck = svgEl('rect', {
-          x: '13',
-          y: '16',
-          width: '18',
-          height: '16',
-          rx: '1',
+        const puck = svgEl('circle', {
+          cx: '23',
+          cy: '24',
+          r: '9.5',
           class: 'switch-puck',
         });
         const txt = svgEl('text', {
-          x: '22',
+          x: '23',
           y: '24',
           class: 'switch-val',
         }, '0');
@@ -352,29 +345,29 @@
         dynamic.switchText = txt;
       } else if (gate.type === 'CLOCK') {
         const track = svgEl('rect', {
-          x: '12',
-          y: '34',
+          x: '13',
+          y: '31',
           width: '38',
           height: '4',
-          rx: '1',
+          rx: '2',
           class: 'clock-track',
         });
         const fill = svgEl('rect', {
-          x: '12',
-          y: '34',
+          x: '13',
+          y: '31',
           width: '0',
           height: '4',
-          rx: '1',
+          rx: '2',
           class: 'clock-fill',
         });
         g.appendChild(track);
         g.appendChild(fill);
         dynamic.clockFill = fill;
       } else if (gate.type === 'LED') {
-        const ring = svgEl('circle', {
+        const halo = svgEl('circle', {
           cx: '28',
           cy: '24',
-          r: '17',
+          r: '20',
           class: 'led-ring',
         });
         const txt = svgEl('text', {
@@ -382,21 +375,21 @@
           y: '24',
           class: 'led-val',
         }, '0');
-        g.appendChild(ring);
+        g.appendChild(halo);
         g.appendChild(txt);
         dynamic.ledText = txt;
       } else {
-        // Tiny redundant 0/1 output pip in bottom-right corner of logic gates
+        // Tiny rounded 0/1 output badge on logic gates
         const pipBg = svgEl('rect', {
-          x: String(w - 18),
+          x: String(w - 19),
           y: String(h - 14),
-          width: '13',
+          width: '14',
           height: '11',
-          rx: '1',
+          rx: '4',
           class: 'out-pip-bg',
         });
         const pipTxt = svgEl('text', {
-          x: String(w - 11.5),
+          x: String(w - 12),
           y: String(h - 8.5),
           class: 'out-pip-txt',
         }, '0');
@@ -480,6 +473,7 @@
         class: 'wire-group',
         'data-wire-id': wire.id,
       });
+      const shadow = svgEl('path', { class: 'wire-shadow', transform: 'translate(0, 2.5)' });
       const halo = svgEl('path', { class: 'wire-halo' });
       const line = svgEl('path', { class: 'wire-line' });
       const dot = svgEl('circle', { r: '3', class: 'wire-mid-dot hidden' });
@@ -489,6 +483,7 @@
         tabindex: '0',
         'aria-label': `Click to delete wire ${wire.id}`,
       });
+      const spec = svgEl('path', { class: 'wire-spec' });
       const title = svgEl('title', null, `${wire.id}: ${wire.fromGateId} → ${wire.toGateId} (click to delete)`);
       hit.appendChild(title);
 
@@ -496,6 +491,7 @@
       g.appendChild(line);
       g.appendChild(dot);
       g.appendChild(hit);
+      g.appendChild(spec);
 
       if (handlers) {
         hit.addEventListener('pointerdown', (ev) => {
@@ -516,7 +512,7 @@
         });
       }
 
-      return { group: g, halo, line, dot, hit, title };
+      return { group: g, shadow, halo, line, spec, dot, hit, title };
     }
 
     function getGateSignature(gate) {
@@ -559,9 +555,9 @@
       );
 
       if (d.switchPuck && d.switchText) {
-        const tx = isHigh ? 20 : 0;
+        const tx = isHigh ? 18 : 0;
         d.switchPuck.setAttribute('transform', `translate(${tx}, 0)`);
-        d.switchText.setAttribute('x', String(isHigh ? 42 : 22));
+        d.switchText.setAttribute('x', String(isHigh ? 41 : 23));
         d.switchText.textContent = isHigh ? '1' : '0';
       }
 
@@ -612,8 +608,10 @@
       const fromLabel = getGateLabel(fromGate);
       const toLabel = getGateLabel(toGate);
 
+      entry.shadow.setAttribute('d', routed.d);
       entry.halo.setAttribute('d', routed.d);
       entry.line.setAttribute('d', routed.d);
+      entry.spec.setAttribute('d', routed.d);
       entry.hit.setAttribute('d', routed.d);
       entry.group.classList.toggle('is-high', isHigh);
       if (showJunctionDot && routed.turn) {
@@ -634,6 +632,9 @@
         if (!state.wires.has(wireId)) {
           if (entry.group.parentNode) {
             entry.group.parentNode.removeChild(entry.group);
+          }
+          if (entry.shadow.parentNode) {
+            entry.shadow.parentNode.removeChild(entry.shadow);
           }
           wireNodes.delete(wireId);
         }
@@ -708,6 +709,7 @@
         let entry = wireNodes.get(wire.id);
         if (!entry) {
           entry = buildWireElement(wire);
+          layers.wireShadows.appendChild(entry.shadow);
           layers.wires.appendChild(entry.group);
           wireNodes.set(wire.id, entry);
         }

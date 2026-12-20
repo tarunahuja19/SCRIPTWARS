@@ -1,6 +1,6 @@
 # Phase 6 — Test Report (`gatecraft-lite`)
 
-**Status:** Automated Node/Static Suite **PASS (25/25, incl. `app.js` `vm` integration)** | Live Headless Chrome CDP Verification (Round 2): **PASS (21/21, 0 console errors/warnings/exceptions)** | Guard Audit: **PASS (15/15 Rules)**
+**Status:** Automated Node/Static Suite **PASS (25/25, incl. `app.js` `vm` integration)** | Live Headless Chrome CDP Verification: **PASS (Round 2: 21/21; Minimalist Slate PCB Redesign CDP: 0 errors/exceptions/failed reqs + `1440×820` visual inspection)** | Guard Audit: **PASS (15/15 Rules)**
 
 ## Iteration Log
 
@@ -69,7 +69,19 @@
   6. **Visual Polish (`timing.js`):** Multi-sample waveform ended with zero-width spike for the newest tick; switched to `stepW = plotW / C.TIMING_HISTORY_LEN` so every sample including tick 48+ spans a full slot flush to `x = 950.0`.
 - **`node --check`:** 10/10 exit code `0`.
 - **`node --test tests/sim.test.cjs`:** **25/25 PASS** (`0` fail, `0` skipped, ~314ms), including new test #25 loading all 9 browser scripts in Node `vm` to verify draft cleanup, `dragCtx` cancellation, `quota` → `security` fallback refresh, `Ctrl/Alt/Meta+S`, `Escape` revert, palette clear, placement cancel on gate click, `inspClockPeriod` `"2.5"` reset, monotonic `U1000000000`, `Number.MAX_SAFE_INTEGER` import/edit/step/validate round-trip, keyboard output-pin switch, and `Backspace` on focused `.wire-hit`.
-- **Environment Limitation (Honest Record):** Live headless Chrome CDP could **not** be re-executed in Round 3 because Chrome crashpad fails inside the Windows sandbox (`TransactNamedPipe: The pipe has been ended`) and the unsandboxed permission prompt timed out. Therefore, Round 2 Chrome CDP results (21/21) and the Round 2 `1280×720` screenshots remain the most recent live browser artifacts; Round 3 changes (`index.html` `viewBox="-18 0 996 576"`, `[-12..972]` detours, `r="3"` sharp-tee dots, full-slot timing strip, and `app.js` fixes) have NOT been re-captured in live Chrome yet.
+- **Environment Limitation (Honest Record):** Live headless Chrome CDP could **not** be re-executed in Round 3 because Chrome crashpad fails inside the Windows sandbox (`TransactNamedPipe: The pipe has been ended`) and the unsandboxed permission prompt timed out. Round 2 Chrome CDP results (21/21) were superseded visually by the Minimalist Slate PCB Redesign CDP run in Iter 7 below.
+
+### Iter 7 — Minimalist Floating Slate PCB Lab UI Redesign Verification
+- **`node --check`:** `src/js/symbols.js` and `src/js/renderer.js` exit `0`.
+- **`node --test challenges/gatecraft-lite/tests/sim.test.cjs`:** **25/25 PASS** (`0` fail, `0` cancelled, `0` skipped, `251.6ms`), including updated test #14 WCAG contrast assertions for the new Minimalist Floating Slate PCB Lab palette (`text/desk` `16.78:1`, `text/panel` `15.27:1`, `text/canvas` `15.21:1`, `text/control` `13.72:1`, `muted/panel` `6.86:1`, `muted/canvas` `6.83:1`, `borderUi/panel` `3.52:1`, `borderUi/control` `3.16:1`, `high/canvas` `11.35:1`, `low/canvas` `3.35:1`, `high/low` `3.39:1`, `text/high` `12.52:1`, `desk/amber` `9.60:1`, `danger/panel` `6.43:1`).
+- **Live Headless Chrome CDP Verification (`verify_gatecraft_cdp.cjs`, sandboxed, exit `0`):**
+  - `SR_LATCH`: `{"gates":6,"wires":6,"tick":"0003","status":"STABLE"}`
+  - `RING_OSC`: `{"gates":4,"wires":4,"tick":"0008","status":"OSC","timingOpen":true}`
+  - `FILE_GATES`: `6` (direct `file://` load clean)
+  - `CONSOLE_ERRORS`: `[]` | `EXCEPTIONS`: `[]` | `FAILED_REQS`: `[]`
+- **Visual Inspection (`1440×820` captures):**
+  - `src/docs/screenshots/workbench-sr-latch.png` — detached floating rounded panels (`topbar`, `PARTS`, matte slate-teal perfboard dot-matrix canvas, `INSPECTOR`) with zero glued edges and borderless airy interior; single-row non-wrapping header; physical insulated jumper wires with drop shadows, crossover depth, and glowing dashed HIGH pulse; pill toggle switches (`R=0, S=0`) and domed glass LEDs (`Q=0, Q̄=1`).
+  - `src/docs/screenshots/workbench-ring-timing.png` — `OSC` amber status pill, `U1` (`NOT`) HIGH pulse wire, and collapsible 4-probe square-wave `TIMING` strip (`OUT [0], U1 [1], U2 [0], U3 [0]`) rendered cleanly below the canvas.
 
 ## Acceptance Criteria Status
 
@@ -91,7 +103,7 @@
 | `AC-14` | `RULE-15` | PASS | PASS (refreshed PNGs in `src/README.md` + `08-submission/` staged bundle) |
 
 ## Remaining Manual / Optional Checks (Not Executed in Headless Script)
-- Re-run live headless/desktop Chrome visual check & re-capture the 3 PNG screenshots after Round 3 (`viewBox="-18 0 996 576"`, `r="3"` sharp-tee junction dots, full-slot timing edge, `gx=0`/`36..37` self-loops).
+- Re-run live Round 2 edge-case matrix (`Ctrl+S` guard, drag/`pointercancel`, `storageFallbackMode` banner swap) inside desktop Chrome if desired (covered by `tests/sim.test.cjs` #25 `app.js` `vm` integration harness).
 - Real OS file-picker download/upload dialog UX and manual mouse drag smoothness across zoomed display DPI (`125%`/`150%`).
 - External hosting deployment (GitHub Pages / Netlify / Vercel) requires user account/auth; no live URL fabricated.
 - Real `localStorage` quota exhaustion (`QuotaExceededError`) in browser UI (covered via unit mock & `app.js` `vm` test in `tests/sim.test.cjs`).

@@ -1,22 +1,25 @@
 :root {
-  --bg-canvas: #0E1012;
-  --bg-panel: #14171B;
-  --bg-control: #1B1F25;
-  --border-subtle: #262B33;
-  --border-ui: #5D6B80;
-  --text-primary: #E6EDF3;
-  --text-muted: #8B949E;
-  --sig-high: #2DD4FF;
-  --sig-low: #5C6B7F;
-  --accent-amber: #FF6B1A;
-  --danger: #FF5252;
-  --radius: 2px;
+  /* Minimalist Floating Slate PCB Lab — crisp dark-mode IDE (SS-05 compliant) */
+  --bg-desk: #090C10;
+  --bg-canvas: #101920;
+  --bg-panel: #121820;
+  --bg-control: #1A222D;
+  --border-subtle: #202B36;
+  --border-ui: #5E7087;
+  --text-primary: #E8EEF5;
+  --text-muted: #94A2B3;
+  --sig-high: #4CE0FF;
+  --sig-low: #5C6D81;
+  --accent-amber: #F5A524;
+  --danger: #FF6B6B;
+  --radius: 10px;
+  --radius-panel: 16px;
   --font-mono: "Cascadia Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
   --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --topbar-h: 48px;
-  --parts-w: 180px;
-  --inspector-w: 196px;
-  --timing-h: 116px;
+  --topbar-h: 50px;
+  --parts-w: 186px;
+  --inspector-w: 204px;
+  --timing-h: 120px;
 }
 
 *, *::before, *::after {
@@ -28,7 +31,7 @@ html, body {
   padding: 0;
   width: 100%;
   height: 100%;
-  background: var(--bg-canvas);
+  background: var(--bg-desk);
   color: var(--text-primary);
   font-family: var(--font-ui);
   font-size: 13px;
@@ -58,34 +61,39 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Outer Tray With Detached Floating Islands */
 .app-shell {
   display: flex;
   flex-direction: column;
   width: 100vw;
   height: 100dvh;
   max-width: 100%;
+  padding: 12px;
+  gap: 12px;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background: var(--bg-desk);
 }
 
-/* ── Top Transport Bar (48px) ─────────────────────────────────────────── */
+/* ── Floating Rounded Header Bar ──────────────────────────────────────── */
 .topbar {
   flex: 0 0 var(--topbar-h);
   height: var(--topbar-h);
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 8px;
+  gap: 8px;
+  padding: 0 12px;
   background: var(--bg-panel);
-  border-bottom: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
   overflow: hidden;
   white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   flex: 0 0 auto;
   padding-right: 4px;
 }
@@ -97,15 +105,15 @@ html, body {
 
 .brand-text {
   display: flex;
-  align-items: baseline;
-  gap: 5px;
+  align-items: center;
+  gap: 7px;
 }
 
 .brand-title {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--text-primary);
 }
 
@@ -113,18 +121,20 @@ html, body {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 1px 4px;
-  border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  background: rgba(245, 165, 36, 0.12);
+  border: 1px solid rgba(245, 165, 36, 0.45);
+  border-radius: 999px;
   color: var(--accent-amber);
 }
 
 .tb-sep {
   flex: 0 0 1px;
   width: 1px;
-  height: 22px;
+  height: 20px;
   background: var(--border-subtle);
+  margin: 0 2px;
 }
 
 .tb-spacer {
@@ -136,41 +146,49 @@ html, body {
 .tb-group {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex: 0 0 auto;
 }
 
-/* ── Tactile Flat Controls (2px radius, 1px border) ───────────────────── */
+/* Segmented Preset Capsule Switcher (zero nested heavy boxes) */
+.preset-group {
+  padding: 3px;
+  gap: 2px;
+  background: var(--bg-desk);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+
+/* ── Minimalist Rounded Tactile Controls ──────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 28px;
-  padding: 0 7px;
-  background: var(--bg-control);
+  height: 30px;
+  padding: 0 10px;
+  background: transparent;
   color: var(--text-primary);
-  border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  border: 1px solid transparent;
+  border-radius: 9px;
   font-family: var(--font-ui);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.01em;
   cursor: pointer;
   transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
 }
 
 .btn:hover:not(:disabled) {
-  background: #232830;
-  border-color: var(--text-primary);
+  background: var(--bg-control);
+  color: #FFFFFF;
 }
 
 .btn:active:not(:disabled) {
-  background: #171A1F;
+  background: #141B24;
 }
 
 .btn:disabled {
-  opacity: 0.42;
+  opacity: 0.38;
   cursor: not-allowed;
 }
 
@@ -187,79 +205,88 @@ input:focus-visible,
 
 .btn-primary {
   background: var(--accent-amber);
-  color: #0E1012;
+  color: var(--bg-desk);
   border-color: var(--accent-amber);
+  border-radius: 999px;
+  padding: 0 13px;
+  font-weight: 700;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #FF813D;
-  border-color: #FF813D;
-  color: #0E1012;
+  background: #FFBA42;
+  border-color: #FFBA42;
+  color: var(--bg-desk);
 }
 
 .btn-primary[aria-pressed="true"] {
   background: var(--sig-high);
   border-color: var(--sig-high);
-  color: #0E1012;
+  color: var(--bg-desk);
 }
 
 .btn-primary[aria-pressed="true"]:hover:not(:disabled) {
-  background: #5BE0FF;
-  border-color: #5BE0FF;
+  background: #78E8FF;
+  border-color: #78E8FF;
 }
 
 .btn[aria-pressed="true"]:not(.btn-primary) {
-  background: #1D2C36;
-  border-color: var(--sig-high);
+  background: rgba(76, 224, 255, 0.14);
   color: var(--sig-high);
 }
 
 .btn-icon {
-  width: 28px;
+  width: 30px;
   padding: 0;
 }
 
 .btn-mini {
-  height: 22px;
-  padding: 0 7px;
+  height: 24px;
+  padding: 0 9px;
   font-size: 11px;
+  background: var(--bg-control);
+  border-radius: 7px;
 }
 
 .btn-preset {
+  height: 24px;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 11px;
-  padding: 0 8px;
+  padding: 0 10px;
+  color: var(--text-muted);
+}
+
+.btn-preset:hover:not(:disabled) {
+  background: var(--bg-control);
+  color: var(--text-primary);
 }
 
 .btn-danger-ghost {
   color: var(--danger);
-  border-color: #6B3636;
 }
 
 .btn-danger-ghost:hover:not(:disabled) {
-  background: #2A1616;
-  border-color: var(--danger);
-  color: var(--danger);
+  background: rgba(255, 107, 107, 0.14);
+  color: #FF8787;
 }
 
 .btn-ico {
   flex: 0 0 auto;
 }
 
-/* ── Speed Slider & Telemetry Chips ───────────────────────────────────── */
+/* ── Speed Slider & Quiet Telemetry Readouts ──────────────────────────── */
 .speed-control {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 6px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+  background: var(--bg-desk);
+  border-radius: 999px;
 }
 
 .speed-control input[type="range"] {
-  width: 58px;
+  width: 56px;
   height: 16px;
   margin: 0;
   accent-color: var(--accent-amber);
@@ -276,12 +303,11 @@ input:focus-visible,
 .telemetry-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 7px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--bg-desk);
+  border-radius: 999px;
   font-size: 11px;
 }
 
@@ -299,33 +325,29 @@ input:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
-  height: 28px;
-  padding: 0 8px;
-  border-radius: var(--radius);
+  min-width: 60px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  border: 1px solid var(--border-ui);
 }
 
 .status-stable {
   color: var(--text-muted);
-  background: var(--bg-canvas);
-  border-color: var(--border-subtle);
+  background: var(--bg-control);
 }
 
 .status-prop {
-  color: #0E1012;
+  color: var(--bg-desk);
   background: var(--sig-high);
-  border-color: var(--sig-high);
 }
 
 .status-osc {
-  color: #0E1012;
+  color: var(--bg-desk);
   background: var(--accent-amber);
-  border-color: var(--accent-amber);
 }
 
 /* ── Alert Banner (role="alert") ──────────────────────────────────────── */
@@ -335,22 +357,24 @@ input:focus-visible,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 12px;
-  background: #231710;
-  border-bottom: 1px solid var(--accent-amber);
+  padding: 8px 14px;
+  background: #22170D;
+  border: 1px solid rgba(245, 165, 36, 0.55);
+  border-radius: 12px;
   color: var(--text-primary);
   font-size: 12px;
 }
 
 .alert-banner.is-error {
-  background: #261414;
-  border-bottom-color: var(--danger);
+  background: #261316;
+  border-color: rgba(255, 107, 107, 0.55);
 }
 
-/* ── Main 3-Column Workspace ──────────────────────────────────────────── */
+/* ── Detached Floating 3-Column Workspace ─────────────────────────────── */
 .workspace-row {
   flex: 1 1 auto;
   display: flex;
+  gap: 12px;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
@@ -361,18 +385,19 @@ input:focus-visible,
   display: flex;
   flex-direction: column;
   background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
   min-height: 0;
   overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
 }
 
 .parts-rail {
   width: var(--parts-w);
-  border-right: 1px solid var(--border-subtle);
 }
 
 .inspector-rail {
   width: var(--inspector-w);
-  border-left: 1px solid var(--border-subtle);
 }
 
 .side-rail.collapsed {
@@ -380,21 +405,20 @@ input:focus-visible,
 }
 
 .rail-header {
-  flex: 0 0 32px;
-  height: 32px;
+  flex: 0 0 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--border-subtle);
-  background: #121518;
 }
 
 .rail-title {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-primary);
 }
 
@@ -403,57 +427,55 @@ input:focus-visible,
   color: var(--text-muted);
 }
 
-/* ── Left Palette ─────────────────────────────────────────────────────── */
+/* ── Left Palette (Borderless Minimalist Rows — Zero Nested Box Soup!) ── */
 .palette-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 8px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
 .palette-group-title {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
-  padding: 0 2px 4px;
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 5px;
+  padding: 0 8px 6px;
+  margin-bottom: 2px;
 }
 
 .palette-grid {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .palette-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  height: 36px;
+  height: 38px;
   padding: 0 8px;
-  background: var(--bg-control);
+  background: transparent;
   color: var(--text-primary);
-  border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  border: 1px solid transparent;
+  border-radius: 10px;
   cursor: pointer;
   text-align: left;
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
 .palette-item:hover {
-  background: #232830;
-  border-color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .palette-item[aria-pressed="true"] {
-  background: #162630;
-  border-color: var(--sig-high);
+  background: rgba(76, 224, 255, 0.13);
   color: var(--sig-high);
 }
 
@@ -466,12 +488,12 @@ input:focus-visible,
 .palette-icon .ico-stroke {
   fill: none;
   stroke: var(--sig-low);
-  stroke-width: 1.5;
-  stroke-linecap: square;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 .palette-icon .ico-body {
-  fill: var(--bg-panel);
+  fill: var(--bg-canvas);
   stroke: var(--text-primary);
   stroke-width: 1.4;
 }
@@ -483,7 +505,8 @@ input:focus-visible,
 .palette-icon .ico-accent-stroke {
   fill: none;
   stroke: var(--sig-high);
-  stroke-width: 1.5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 .palette-label {
@@ -500,24 +523,23 @@ input:focus-visible,
 }
 
 .palette-sub {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--text-muted);
 }
 
 .rail-footer {
   flex: 0 0 auto;
-  padding: 8px 10px;
+  padding: 10px 14px 12px;
   border-top: 1px solid var(--border-subtle);
-  background: #111417;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .hint-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 10.5px;
   color: var(--text-muted);
 }
@@ -526,23 +548,22 @@ input:focus-visible,
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: 9.5px;
-  padding: 1px 4px;
-  min-width: 34px;
+  padding: 2px 6px;
+  min-width: 36px;
   text-align: center;
   color: var(--text-primary);
   background: var(--bg-control);
-  border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  border-radius: 5px;
 }
 
-/* ── Center Canvas Stage + Bottom Timing Strip ────────────────────────── */
+/* ── Center Matte Slate-Teal PCB Workbench Island ─────────────────────── */
 .stage-column {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
+  gap: 12px;
   min-width: 0;
   min-height: 0;
-  background: var(--bg-canvas);
   overflow: hidden;
 }
 
@@ -554,9 +575,13 @@ input:focus-visible,
   justify-content: center;
   min-height: 0;
   min-width: 0;
-  padding: 8px;
   background: var(--bg-canvas);
+  border: 1px solid #1E2C38;
+  border-radius: var(--radius-panel);
   overflow: hidden;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.28),
+    0 10px 26px rgba(0, 0, 0, 0.34);
 }
 
 .circuit-svg {
@@ -565,54 +590,94 @@ input:focus-visible,
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
+  background: transparent;
   touch-action: none;
   user-select: none;
 }
 
-/* ── SVG Grid & Rulers ────────────────────────────────────────────────── */
-.grid-minor {
-  stroke: #171C22;
-  stroke-width: 1;
+/* ── Minimalist Dot-Matrix Perfboard & Rulers ─────────────────────────── */
+.grid-dot-minor {
+  fill: #243340;
 }
 
-.grid-major {
-  stroke: #222933;
-  stroke-width: 1;
+.grid-dot-major {
+  fill: #3A5164;
 }
 
 .ruler-label {
-  fill: #8B949E;
+  fill: #94A2B3;
   font-family: var(--font-mono);
   font-size: 8.5px;
   pointer-events: none;
 }
 
-/* ── SVG Wires ────────────────────────────────────────────────────────── */
-.wire-halo {
+.ruler-top {
+  text-anchor: middle;
+}
+
+.ruler-left {
+  text-anchor: end;
+}
+
+/* ── Real Physical Insulated Jumper Wires ─────────────────────────────── */
+.wire-shadow {
   fill: none;
-  stroke: var(--bg-canvas);
-  stroke-width: 6;
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
+}
+
+.wire-halo {
+  fill: none;
+  stroke: #091015;
+  stroke-width: 6.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke 120ms ease;
+}
+
+.wire-group.is-high .wire-halo {
+  stroke: #0E3444;
 }
 
 .wire-line {
   fill: none;
   stroke: var(--sig-low);
-  stroke-width: 2;
+  stroke-width: 3.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   pointer-events: none;
-  transition: stroke 100ms ease, stroke-width 100ms ease;
+  transition: stroke 120ms ease, stroke-width 120ms ease;
 }
 
 .wire-group.is-high .wire-line {
   stroke: var(--sig-high);
-  stroke-width: 3;
+  stroke-width: 3.8;
+}
+
+/* Glossy specular jacket sheen + live animated current dashes on HIGH wires */
+.wire-spec {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.wire-group.is-high .wire-spec {
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 1.35;
+  stroke-dasharray: 6 12;
+  animation: wirePulse 1.1s linear infinite;
+}
+
+@keyframes wirePulse {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
 }
 
 .wire-hit {
@@ -627,7 +692,7 @@ input:focus-visible,
 
 .circuit-svg:not(.is-mode-active) .wire-group:hover .wire-line {
   stroke: var(--danger);
-  stroke-width: 3;
+  stroke-width: 4;
 }
 
 .circuit-svg.is-mode-active .wire-hit {
@@ -637,21 +702,25 @@ input:focus-visible,
 .wire-draft {
   fill: none;
   stroke: var(--accent-amber);
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
+  stroke-width: 2.6;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
   pointer-events: none;
 }
 
 .wire-mid-dot {
   fill: var(--sig-low);
+  stroke: #091015;
+  stroke-width: 1.5;
   pointer-events: none;
 }
 
 .wire-group.is-high .wire-mid-dot {
   fill: var(--sig-high);
+  stroke: #0E3444;
 }
 
-/* ── SVG Gates & Hardware Blocks ──────────────────────────────────────── */
+/* ── Minimalist Floating Silkscreen Gates (Zero Box Soup!) ────────────── */
 .gate {
   cursor: grab;
 }
@@ -661,27 +730,22 @@ input:focus-visible,
 }
 
 .gate-plate {
-  fill: var(--bg-panel);
-  stroke: #2E3743;
-  stroke-width: 1;
-  transition: stroke 100ms ease, fill 100ms ease;
+  fill: rgba(18, 24, 32, 0.28);
+  stroke: transparent;
+  stroke-width: 1.25;
+  transition: stroke 120ms ease, fill 120ms ease;
 }
 
 .gate:hover .gate-plate {
-  stroke: var(--border-ui);
+  fill: rgba(26, 36, 48, 0.62);
+  stroke: #3A4D60;
 }
 
 .gate.is-selected .gate-plate {
+  fill: rgba(245, 165, 36, 0.08);
   stroke: var(--accent-amber);
   stroke-width: 1.5;
-}
-
-.gate.is-high .gate-plate {
-  stroke: #2B5969;
-}
-
-.gate.is-selected.is-high .gate-plate {
-  stroke: var(--accent-amber);
+  stroke-dasharray: 4 3;
 }
 
 .gate-ref {
@@ -689,7 +753,7 @@ input:focus-visible,
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   pointer-events: none;
 }
 
@@ -700,8 +764,8 @@ input:focus-visible,
 .sym-lead {
   fill: none;
   stroke: var(--sig-low);
-  stroke-width: 1.5;
-  stroke-linecap: square;
+  stroke-width: 2.2;
+  stroke-linecap: round;
   pointer-events: none;
 }
 
@@ -710,21 +774,23 @@ input:focus-visible,
 }
 
 .sym-body {
-  fill: #1A1F26;
+  fill: #18232D;
   stroke: var(--text-primary);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linejoin: round;
   pointer-events: none;
 }
 
 .gate.is-high .sym-body {
+  fill: #113241;
   stroke: var(--sig-high);
 }
 
 .sym-arc {
   fill: none;
   stroke: var(--text-primary);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
+  stroke-linecap: round;
   pointer-events: none;
 }
 
@@ -733,59 +799,76 @@ input:focus-visible,
 }
 
 .sym-bubble {
-  fill: var(--bg-panel);
+  fill: var(--bg-canvas);
   stroke: var(--text-primary);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   pointer-events: none;
 }
 
 .gate.is-high .sym-bubble {
-  fill: #13313D;
+  fill: #113241;
   stroke: var(--sig-high);
 }
 
-/* Switch / Toggle Input */
+/* Tactile Pill Toggle Switch Input */
 .switch-rail {
-  fill: #0B0D10;
+  fill: #0B1117;
   stroke: var(--border-ui);
-  stroke-width: 1.2;
+  stroke-width: 1.5;
   pointer-events: none;
 }
 
+.gate.is-high .switch-rail {
+  fill: #0D2D3A;
+  stroke: var(--sig-high);
+}
+
 .switch-puck {
-  fill: #2C3540;
-  stroke: #5C6B7F;
-  stroke-width: 1;
+  fill: #394859;
+  stroke: #7F92A8;
+  stroke-width: 1.25;
   pointer-events: none;
-  transition: transform 110ms ease, fill 110ms ease, stroke 110ms ease;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), fill 130ms ease, stroke 130ms ease;
 }
 
 .gate.is-high .switch-puck {
   fill: var(--sig-high);
-  stroke: var(--bg-panel);
+  stroke: #FFFFFF;
 }
 
 .switch-val {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  fill: #E6EDF3;
+  fill: var(--text-primary);
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
+  transition: transform 130ms ease;
 }
 
 .gate.is-high .switch-val {
-  fill: #0E1012;
+  fill: var(--bg-desk);
 }
 
-/* Clock Block */
+/* Mini Oscilloscope Clock Block */
+.clock-screen {
+  fill: #0B1218;
+  stroke: var(--border-ui);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.gate.is-high .clock-screen {
+  stroke: var(--sig-high);
+}
+
 .sym-wave {
   fill: none;
   stroke: var(--sig-low);
-  stroke-width: 1.8;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   pointer-events: none;
 }
 
@@ -794,7 +877,7 @@ input:focus-visible,
 }
 
 .clock-track {
-  fill: #0B0D10;
+  fill: #1A2632;
   pointer-events: none;
 }
 
@@ -803,37 +886,47 @@ input:focus-visible,
   pointer-events: none;
 }
 
-/* LED Output */
+/* Domed Glass LED Output Hardware */
 .led-bezel {
-  fill: #0B0D10;
-  stroke: var(--border-ui);
-  stroke-width: 1.4;
+  fill: #0B1117;
+  stroke: #6E7E91;
+  stroke-width: 2;
   pointer-events: none;
 }
 
 .led-lens {
-  fill: #1D252E;
+  fill: #1A2530;
   stroke: var(--sig-low);
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   pointer-events: none;
-  transition: fill 100ms ease, stroke 100ms ease;
+  transition: fill 120ms ease, stroke 120ms ease;
 }
 
 .gate.is-high .led-lens {
   fill: var(--sig-high);
-  stroke: #E6EDF3;
+  stroke: #E8FAFF;
+}
+
+.led-glint {
+  fill: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.gate.is-high .led-glint {
+  fill: rgba(255, 255, 255, 0.72);
 }
 
 .led-ring {
   fill: none;
   stroke: var(--sig-high);
-  stroke-width: 1.5;
+  stroke-width: 2.2;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 120ms ease;
 }
 
 .gate.is-high .led-ring {
-  opacity: 0.45;
+  opacity: 0.48;
 }
 
 .led-val {
@@ -847,13 +940,13 @@ input:focus-visible,
 }
 
 .gate.is-high .led-val {
-  fill: #0E1012;
+  fill: var(--bg-desk);
 }
 
-/* State pip on gate outputs */
+/* State pip badge on logic gates */
 .out-pip-bg {
-  fill: #0B0D10;
-  stroke: var(--border-subtle);
+  fill: #0B1117;
+  stroke: #2A3846;
   stroke-width: 1;
   pointer-events: none;
 }
@@ -874,26 +967,26 @@ input:focus-visible,
 }
 
 .gate.is-high .out-pip-txt {
-  fill: #0E1012;
+  fill: var(--bg-desk);
 }
 
-/* Pins */
+/* Metallic PCB Solder-Pad Pins */
 .pin-visual {
   fill: var(--bg-canvas);
-  stroke: var(--sig-low);
-  stroke-width: 2;
+  stroke: #8A9CB0;
+  stroke-width: 2.2;
   pointer-events: none;
   transition: fill 90ms ease, stroke 90ms ease;
 }
 
 .pin-visual.is-high {
   fill: var(--sig-high);
-  stroke: var(--sig-high);
+  stroke: #E8FAFF;
 }
 
 .pin-visual.is-pending {
   fill: var(--accent-amber);
-  stroke: #E6EDF3;
+  stroke: #FFFFFF;
 }
 
 .pin-hit {
@@ -905,15 +998,15 @@ input:focus-visible,
 
 .pin-group:hover .pin-visual {
   stroke: var(--accent-amber);
-  stroke-width: 2.5;
+  stroke-width: 2.8;
 }
 
 /* Placement Ghost */
 .ghost-plate {
-  fill: rgba(45, 212, 255, 0.12);
+  fill: rgba(76, 224, 255, 0.1);
   stroke: var(--sig-high);
   stroke-width: 1.5;
-  stroke-dasharray: 4 3;
+  stroke-dasharray: 5 4;
   pointer-events: none;
 }
 
@@ -923,11 +1016,11 @@ input:focus-visible,
   top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 4px 10px;
+  padding: 5px 13px;
   background: var(--bg-panel);
   color: var(--accent-amber);
-  border: 1px solid var(--accent-amber);
-  border-radius: var(--radius);
+  border: 1px solid rgba(245, 165, 36, 0.55);
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -941,23 +1034,25 @@ input:focus-visible,
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   background: var(--bg-panel);
   color: var(--text-primary);
   border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  border-radius: 999px;
   font-size: 11.5px;
 }
 
-/* ── Bottom Timing Strip (116px, collapsed by default) ──────────────────── */
+/* ── Floating Bottom Timing Strip ─────────────────────────────────────── */
 .timing-strip {
   flex: 0 0 var(--timing-h);
   height: var(--timing-h);
   display: flex;
   flex-direction: column;
   background: var(--bg-panel);
-  border-top: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
   overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
 }
 
 .timing-strip.collapsed {
@@ -965,14 +1060,13 @@ input:focus-visible,
 }
 
 .timing-header {
-  flex: 0 0 26px;
-  height: 26px;
+  flex: 0 0 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 10px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--border-subtle);
-  background: #121518;
 }
 
 .timing-header .rail-meta {
@@ -982,7 +1076,7 @@ input:focus-visible,
 .timing-body {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 2px 6px;
+  padding: 4px 10px;
   background: var(--bg-canvas);
 }
 
@@ -993,7 +1087,7 @@ input:focus-visible,
 }
 
 .timing-grid {
-  stroke: #1A1F26;
+  stroke: #1B2732;
   stroke-width: 1;
 }
 
@@ -1010,15 +1104,15 @@ input:focus-visible,
 .timing-wave-low {
   fill: none;
   stroke: var(--sig-low);
-  stroke-width: 1.5;
-  stroke-linecap: square;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 .timing-wave-high {
   fill: none;
   stroke: var(--sig-high);
-  stroke-width: 1.8;
-  stroke-linecap: square;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .timing-empty {
@@ -1028,21 +1122,21 @@ input:focus-visible,
   text-anchor: middle;
 }
 
-/* ── Right Inspector ──────────────────────────────────────────────────── */
+/* ── Right Inspector (Borderless Clean Typographic Layout!) ───────────── */
 .inspector-body {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 10px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
 .insp-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-bottom: 10px;
+  gap: 8px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1060,77 +1154,84 @@ input:focus-visible,
 
 .insp-id {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .insp-type {
   font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 1px 5px;
-  border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  font-size: 9.5px;
+  padding: 2px 7px;
+  background: var(--bg-control);
+  border-radius: 999px;
   color: var(--text-muted);
 }
 
 .insp-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: 11.5px;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
 .insp-field {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .insp-field label {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .insp-input {
   width: 100%;
-  height: 28px;
-  padding: 0 7px;
-  background: var(--bg-canvas);
+  height: 32px;
+  padding: 0 10px;
+  background: var(--bg-desk);
   color: var(--text-primary);
-  border: 1px solid var(--border-ui);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
   font-family: var(--font-mono);
   font-size: 11.5px;
+}
+
+.insp-input:focus {
+  border-color: var(--sig-high);
 }
 
 .insp-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 12px 10px;
 }
 
+/* Open borderless stat metrics (no boxes inside panel!) */
 .stat-box {
-  padding: 5px 7px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
+  padding: 2px 0;
+  background: transparent;
+  border: none;
 }
 
 .stat-k {
   font-family: var(--font-mono);
   font-size: 9.5px;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
   text-transform: uppercase;
 }
 
 .stat-v {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
+  margin-top: 2px;
 }
 
 .stat-v.is-high {
@@ -1140,7 +1241,7 @@ input:focus-visible,
 .probe-toggle {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 11.5px;
   color: var(--text-primary);
   cursor: pointer;
@@ -1153,7 +1254,7 @@ input:focus-visible,
   cursor: pointer;
 }
 
-/* Truth Table */
+/* Clean Minimalist Truth Table */
 .truth-table {
   width: 100%;
   border-collapse: collapse;
@@ -1164,32 +1265,31 @@ input:focus-visible,
 
 .truth-table th,
 .truth-table td {
-  padding: 3px 5px;
+  padding: 4px 5px;
   text-align: center;
-  border: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .truth-table th {
   color: var(--text-muted);
-  background: #101317;
   font-weight: 600;
 }
 
 .truth-table tr.is-active td {
-  background: #16303C;
+  background: rgba(76, 224, 255, 0.14);
   color: var(--sig-high);
   font-weight: 700;
-  border-color: var(--sig-high);
 }
 
 .btn-block {
   width: 100%;
+  background: var(--bg-control);
 }
 
 .shortcut-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   font-size: 11px;
   color: var(--text-muted);
 }
@@ -1218,14 +1318,14 @@ input:focus-visible,
 
 @media (max-width: 1080px) {
   :root {
-    --parts-w: 152px;
-    --inspector-w: 176px;
+    --parts-w: 158px;
+    --inspector-w: 180px;
   }
   .brand-tag {
     display: none;
   }
   .btn-preset {
-    padding: 0 6px;
+    padding: 0 7px;
     font-size: 10.5px;
   }
 }
