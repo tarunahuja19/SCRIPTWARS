@@ -163,32 +163,39 @@ test('static hygiene: zero external URLs/libs, semantic HTML5 tags, performance.
   assert.ok(app.includes('performance.now()'), 'app.js must capture performance.now()');
 });
 
-test('Swiss Chronograph Navy & Brass palette meets WCAG 2.1 AA contrast', () => {
-  const bg = '#192338';
-  const card = '#222F4A';
-  const recess = '#121A2B';
-  const border = '#7486A8';
-  const ink = '#F3F5FA';
-  const muted = '#B5C2D9';
-  const brass = '#E6BE73';
-  const ok = '#4DD6A5';
-  const bad = '#FF827A';
+test('Cozy Light Mist palette meets WCAG 2.1 AA contrast', () => {
+  const bg = '#ECECEA';
+  const card = '#FAF9F6';
+  const well = '#F3F2EE';
+  const border = '#84857E';
+  const ink = '#2E2F2C';
+  const muted = '#5C5E58';
+  const ghost = '#656760';
+  const accent = '#3E4340';
+  const sage = '#2A7254';
+  const sageBg = '#E6F3EC';
+  const rose = '#B03A52';
+  const roseBg = '#FBECEF';
+  const honey = '#7A5612';
+  const honeyBg = '#F8F1DC';
   const pairs = [
     ['ink on bg', ink, bg, 4.5],
     ['ink on card', ink, card, 4.5],
-    ['ink on recess', ink, recess, 4.5],
+    ['ink on well', ink, well, 4.5],
     ['muted on bg', muted, bg, 4.5],
     ['muted on card', muted, card, 4.5],
-    ['muted on recess', muted, recess, 4.5],
-    ['brass on card', brass, card, 4.5],
-    ['ok on card', ok, card, 4.5],
-    ['bad on card', bad, card, 4.5],
-    ['recess on brass', recess, brass, 4.5],
-    ['recess on ok', recess, ok, 4.5],
-    ['recess on bad', recess, bad, 4.5],
+    ['muted on well', muted, well, 4.5],
+    ['ghost on well', ghost, well, 4.5],
+    ['ghost on card', ghost, card, 4.5],
+    ['card on accent btn', card, accent, 4.5],
+    ['sage on sageBg', sage, sageBg, 4.5],
+    ['sage on card', sage, card, 4.5],
+    ['rose on roseBg', rose, roseBg, 4.5],
+    ['rose on card', rose, card, 4.5],
+    ['honey on honeyBg', honey, honeyBg, 4.5],
     ['border on bg', border, bg, 3.0],
     ['border on card', border, card, 3.0],
-    ['border on recess', border, recess, 3.0]
+    ['border on well', border, well, 3.0]
   ];
   for (const [label, fg, bgCol, min] of pairs) {
     const r = contrast(fg, bgCol);

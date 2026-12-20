@@ -3,182 +3,194 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CadenceLock — Keystroke Rhythm Authenticator</title>
+    <title>cadencelock — keystroke rhythm studio</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23192338'/%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23E6BE73' stroke-width='2'/%3E%3Cline x1='14' y1='14' x2='14' y2='7' stroke='%234DD6A5' stroke-width='2'/%3E%3Cline x1='14' y1='14' x2='19' y2='14' stroke='%23F3F5FA' stroke-width='2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='9' fill='%23ECECEA'/%3E%3Ccircle cx='14' cy='14' r='9' fill='%23FAF9F6' stroke='%232E2F2C' stroke-width='1.8'/%3E%3Cline x1='14' y1='14' x2='14' y2='8.5' stroke='%232A7254' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='14' y1='14' x2='18.5' y2='14' stroke='%232E2F2C' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23B03A52'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="vault-shell">
-      <header class="vault-header">
-        <div class="brand-wrap">
-          <svg class="brand-dial" viewBox="0 0 28 28" aria-hidden="true">
-            <circle cx="14" cy="14" r="12" fill="#121A2B" stroke="#E6BE73" stroke-width="1.5" />
-            <line x1="14" y1="3" x2="14" y2="6" stroke="#7486A8" stroke-width="1.5" />
-            <line x1="25" y1="14" x2="22" y2="14" stroke="#7486A8" stroke-width="1.5" />
-            <line x1="14" y1="25" x2="14" y2="22" stroke="#7486A8" stroke-width="1.5" />
-            <line x1="3" y1="14" x2="6" y2="14" stroke="#7486A8" stroke-width="1.5" />
-            <line x1="14" y1="14" x2="14" y2="7" stroke="#4DD6A5" stroke-width="2" />
-            <line x1="14" y1="14" x2="19.5" y2="14" stroke="#F3F5FA" stroke-width="1.5" />
-            <circle cx="14" cy="14" r="1.8" fill="#E6BE73" />
+    <main class="cozy-shell">
+      <header class="cozy-header">
+        <div class="brand-group">
+          <svg class="brand-icon" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="9" fill="#FAF9F6" stroke="#D2D1CA" stroke-width="1.5" />
+            <circle cx="14" cy="14" r="8" fill="none" stroke="#2E2F2C" stroke-width="1.8" />
+            <line x1="14" y1="14" x2="14" y2="8.8" stroke="#2A7254" stroke-width="2" stroke-linecap="round" />
+            <line x1="14" y1="14" x2="18.2" y2="14" stroke="#2E2F2C" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="14" cy="14" r="1.6" fill="#B03A52" />
           </svg>
-          <div>
-            <h1 class="brand-title">CadenceLock</h1>
-            <div class="brand-sub">Keystroke Rhythm Authenticator</div>
-          </div>
+          <h1 class="brand-title">cadencelock</h1>
+
+          <nav class="nav-links" role="tablist" aria-label="Authentication modes">
+            <button
+              id="tab-enroll"
+              class="nav-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-enroll"
+            >
+              enroll
+            </button>
+            <button
+              id="tab-verify"
+              class="nav-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-verify"
+              disabled
+            >
+              unlock
+            </button>
+          </nav>
         </div>
 
-        <div class="header-right">
-          <span id="profile-badge" class="profile-badge">NO PROFILE</span>
-          <button id="btn-reset-profile" class="btn" type="button" hidden>Reset Profile</button>
+        <div class="header-meta">
+          <span id="profile-badge" class="status-pill">no profile</span>
+          <button id="btn-reset-profile" class="ghost-pill" type="button" hidden>reset</button>
         </div>
       </header>
 
       <div id="alert-banner" class="alert-banner" role="alert" hidden></div>
 
-      <nav class="tab-bar" role="tablist" aria-label="Authentication modes">
-        <button
-          id="tab-enroll"
-          class="tab-btn"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-enroll"
-        >
-          1 · Enroll Rhythm
-        </button>
-        <button
-          id="tab-verify"
-          class="tab-btn"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-verify"
-          disabled
-        >
-          2 · Unlock / Verify
-        </button>
-      </nav>
-
-      <section id="panel-enroll" class="card" role="tabpanel" aria-labelledby="tab-enroll">
-        <div class="card-head">
-          <h2 class="card-title">Enrollment Mode</h2>
-          <span id="enroll-rep-label" class="hygiene-line">Repetition 1 of 3</span>
-        </div>
-        <p class="card-desc">
-          Choose a passphrase and type it <strong>3 consecutive times</strong> manually. CadenceLock averages your inter-key flight times using <code>performance.now()</code> and saves the profile to <code>localStorage</code>.
-        </p>
-
-        <div class="rep-steps" aria-hidden="true">
-          <div class="rep-step is-active">Rep 1</div>
-          <div class="rep-step">Rep 2</div>
-          <div class="rep-step">Rep 3</div>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div id="enroll-progress-bar" class="progress-bar"></div>
-        </div>
-
-        <form id="enroll-form" class="form-stack" autocomplete="off">
-          <div class="field-group">
-            <label class="field-label" for="enroll-passphrase">Target Passphrase (min 4 chars)</label>
-            <input
-              id="enroll-passphrase"
-              class="text-input"
-              type="text"
-              value="script wars 2026"
-              autocomplete="off"
-              spellcheck="false"
-            />
+      <section id="panel-enroll" class="stage-section" role="tabpanel" aria-labelledby="tab-enroll">
+        <div class="control-strip">
+          <div class="strip-group">
+            <span class="strip-label">repetition</span>
+            <div class="rep-steps" aria-hidden="true">
+              <span class="rep-step is-active">1</span>
+              <span class="rep-step">2</span>
+              <span class="rep-step">3</span>
+            </div>
+            <span id="enroll-rep-label" class="strip-muted">Repetition 1 of 3</span>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="enroll-input">Type Passphrase Naturally &amp; Press Enter (Paste Blocked)</label>
-            <input
-              id="enroll-input"
-              class="text-input"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Type passphrase here..."
-            />
-            <span id="enroll-hygiene" class="hygiene-line">Chars synced: 0  |  Repeats ignored: 0  |  Pastes blocked: 0</span>
+          <button id="btn-enroll-reset" class="ghost-link" type="button" aria-label="Restart enrollment repetitions">
+            restart reps
+          </button>
+        </div>
+
+        <div class="soft-card typing-card">
+          <p class="card-intro">
+            Pick a cozy passphrase and type it <strong>3 times</strong> at your natural rhythm. Flight times are measured with <code>performance.now()</code> and saved locally.
+          </p>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="enroll-progress-bar" class="progress-bar"></div>
           </div>
 
-          <div class="action-row">
-            <button class="btn btn-primary" type="submit">Capture Repetition</button>
-            <button id="btn-enroll-reset" class="btn" type="button">Restart Reps</button>
-          </div>
-          <p id="enroll-feedback" class="feedback-line" aria-live="polite"></p>
-        </form>
+          <form id="enroll-form" class="form-stack" autocomplete="off">
+            <div class="phrase-setup">
+              <label class="mini-label" for="enroll-passphrase">target passphrase (min 4 chars)</label>
+              <input
+                id="enroll-passphrase"
+                class="pill-input-sm"
+                type="text"
+                value="script wars 2026"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="typing-well">
+              <div id="enroll-ghost" class="ghost-preview" aria-hidden="true"></div>
+              <label class="sr-only" for="enroll-input">Type passphrase naturally and press Enter</label>
+              <input
+                id="enroll-input"
+                class="typing-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="type the passphrase here..."
+              />
+            </div>
+
+            <div class="stage-footer">
+              <span id="enroll-hygiene" class="hygiene-line">Chars synced: 0  |  Repeats ignored: 0  |  Pastes blocked: 0</span>
+              <button class="pill-btn pill-btn-primary" type="submit">capture rep</button>
+            </div>
+            <p id="enroll-feedback" class="feedback-line" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
 
-      <section id="panel-verify" class="card" role="tabpanel" aria-labelledby="tab-verify" hidden>
-        <div class="card-head">
-          <h2 class="card-title">Unlock / Verification Mode</h2>
-          <span class="hygiene-line">Target: <span id="verify-target" class="target-pill">—</span></span>
+      <section id="panel-verify" class="stage-section" role="tabpanel" aria-labelledby="tab-verify" hidden>
+        <div class="control-strip">
+          <div class="strip-group" role="group" aria-label="Scoring mode">
+            <span class="strip-label">mode</span>
+            <button id="mode-strict" class="strip-choice" type="button" aria-pressed="true">strict ms</button>
+            <button id="mode-normalized" class="strip-choice" type="button" aria-pressed="false">normalized</button>
+          </div>
+
+          <div class="strip-group strip-slider-group">
+            <label class="strip-label" for="tolerance-slider">tolerance</label>
+            <strong id="tolerance-val" class="strip-value">±35%</strong>
+            <input id="tolerance-slider" class="cozy-slider" type="range" min="10" max="80" step="1" value="35" />
+          </div>
+
+          <div class="strip-group">
+            <span class="strip-label">pass</span>
+            <strong id="threshold-val" class="strip-value">65%</strong>
+          </div>
         </div>
 
-        <div class="controls-grid">
-          <div class="slider-box">
-            <div class="slider-meta">
-              <label for="tolerance-slider">Tolerance Window: <strong id="tolerance-val">±35%</strong></label>
-              <span>Pass threshold: <strong id="threshold-val">65%</strong></span>
+        <div class="soft-card typing-card">
+          <div class="target-header">
+            <span class="mini-label">type your passphrase</span>
+            <span id="verify-target" class="target-chip">—</span>
+          </div>
+
+          <form id="verify-form" class="form-stack" autocomplete="off">
+            <div class="typing-well">
+              <div id="verify-ghost" class="ghost-preview" aria-hidden="true"></div>
+              <label class="sr-only" for="verify-input">Type enrolled passphrase and press Enter to unlock</label>
+              <input
+                id="verify-input"
+                class="typing-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="type to unlock..."
+              />
             </div>
-            <input id="tolerance-slider" class="slider" type="range" min="10" max="80" step="1" value="35" />
-          </div>
 
-          <div class="mode-group" role="group" aria-label="Scoring mode">
-            <button id="mode-strict" class="btn btn-toggle" type="button" aria-pressed="true">Strict ms</button>
-            <button id="mode-normalized" class="btn btn-toggle" type="button" aria-pressed="false">Normalized</button>
-          </div>
+            <div class="stage-footer">
+              <span id="verify-hygiene" class="hygiene-line">Chars synced: 0  |  Repeats ignored: 0  |  Pastes blocked: 0</span>
+              <button class="pill-btn pill-btn-primary" type="submit">verify rhythm</button>
+            </div>
+          </form>
         </div>
-
-        <form id="verify-form" class="form-stack" autocomplete="off">
-          <div class="field-group">
-            <label class="field-label" for="verify-input">Type Enrolled Passphrase &amp; Press Enter (Paste Blocked)</label>
-            <input
-              id="verify-input"
-              class="text-input"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Type passphrase to unlock..."
-            />
-            <span id="verify-hygiene" class="hygiene-line">Chars synced: 0  |  Repeats ignored: 0  |  Pastes blocked: 0</span>
-          </div>
-
-          <div class="action-row">
-            <button class="btn btn-primary" type="submit">Verify Cadence</button>
-          </div>
-        </form>
 
         <output id="verdict-output" class="verdict-card is-idle" for="verify-input tolerance-slider" aria-live="polite">
-          <span id="verdict-tag" class="verdict-tag">AWAITING ATTEMPT</span>
+          <div class="verdict-copy">
+            <span id="verdict-tag" class="verdict-tag">AWAITING ATTEMPT</span>
+            <span id="verdict-detail" class="verdict-detail">Type the enrolled passphrase and press Enter to verify.</span>
+          </div>
           <span id="verdict-score" class="verdict-score">--%</span>
-          <span id="verdict-detail" class="verdict-detail">Type the enrolled passphrase and press Enter to verify.</span>
         </output>
       </section>
 
-      <div class="telemetry-grid">
-        <section class="card" aria-label="Expected versus actual cadence bars">
+      <div class="insights-grid">
+        <section class="soft-card" aria-label="Expected versus actual cadence bars">
           <div class="card-head">
-            <h2 class="card-title">Live Visual Cadence Bar</h2>
+            <h2 class="card-title">cadence bars</h2>
             <div class="legend-row">
-              <span><span class="swatch-exp"></span>Expected</span>
-              <span><span class="swatch-hit"></span>Match</span>
-              <span><span class="swatch-miss"></span>Drift</span>
+              <span><span class="swatch-exp"></span>expected</span>
+              <span><span class="swatch-hit"></span>match</span>
+              <span><span class="swatch-miss"></span>drift</span>
             </div>
           </div>
           <ul id="cadence-bars" class="cadence-list"></ul>
         </section>
 
-        <section class="card" aria-label="Recent unlock attempt history">
+        <section class="soft-card" aria-label="Recent unlock attempt history">
           <div class="card-head">
-            <h2 class="card-title">Attempt History (Last 5)</h2>
-            <button id="btn-clear-history" class="btn" type="button" style="min-height: 28px; padding: 0 10px" disabled>Clear</button>
+            <h2 class="card-title">recent attempts</h2>
+            <button id="btn-clear-history" class="ghost-pill ghost-pill-sm" type="button" disabled>clear</button>
           </div>
           <ul id="history-list" class="history-list"></ul>
         </section>

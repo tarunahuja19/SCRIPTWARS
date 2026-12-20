@@ -13,6 +13,7 @@
 
   const enrollForm = document.getElementById('enroll-form');
   const enrollPhraseInput = document.getElementById('enroll-passphrase');
+  const enrollGhost = document.getElementById('enroll-ghost');
   const enrollInput = document.getElementById('enroll-input');
   const enrollRepLabel = document.getElementById('enroll-rep-label');
   const enrollSteps = Array.from(document.querySelectorAll('.rep-step'));
@@ -24,6 +25,7 @@
 
   const verifyForm = document.getElementById('verify-form');
   const verifyTargetPhrase = document.getElementById('verify-target');
+  const verifyGhost = document.getElementById('verify-ghost');
   const verifyInput = document.getElementById('verify-input');
   const verifyHygiene = document.getElementById('verify-hygiene');
   const toleranceSlider = document.getElementById('tolerance-slider');
@@ -90,22 +92,45 @@
     }
   }
 
+  function renderGhostPreview(container, target, typed) {
+    if (!container) return;
+    clearNode(container);
+    const phrase = typeof target === 'string' ? target : '';
+    const value = typeof typed === 'string' ? typed : '';
+    for (let i = 0; i < phrase.length; i += 1) {
+      const span = document.createElement('span');
+      const ch = phrase[i];
+      let cls = 'ghost-ch';
+      if (ch === ' ') cls += ' is-space';
+      if (i < value.length) {
+        cls += value[i] === ch ? ' is-typed' : ' is-wrong';
+      } else if (i === value.length) {
+        cls += ' is-caret';
+      }
+      span.className = cls;
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      container.appendChild(span);
+    }
+  }
+
   function updateProfileUi() {
     if (profile) {
-      profileBadge.textContent = 'ENROLLED · ' + profile.passphrase.length + ' chars';
+      profileBadge.textContent = 'enrolled · ' + profile.passphrase.length + ' chars';
       profileBadge.classList.add('is-enrolled');
       btnTabVerify.disabled = false;
       btnResetProfile.hidden = false;
       verifyTargetPhrase.textContent = profile.passphrase;
       verifyInput.disabled = false;
+      renderGhostPreview(verifyGhost, profile.passphrase, verifyInput.value);
       renderCadenceBars(profile.expected, lastAttempt && lastAttempt.textMatched ? lastAttempt.actualIntervals : null, null);
     } else {
-      profileBadge.textContent = 'NO PROFILE';
+      profileBadge.textContent = 'no profile';
       profileBadge.classList.remove('is-enrolled');
       btnTabVerify.disabled = true;
       btnResetProfile.hidden = true;
       verifyTargetPhrase.textContent = '—';
       verifyInput.disabled = true;
+      renderGhostPreview(verifyGhost, '', '');
       renderCadenceBars([], null, null);
     }
   }
@@ -119,6 +144,7 @@
       enrollSteps[i].classList.toggle('is-active', i === count);
     }
     enrollPhraseInput.disabled = count > 0;
+    renderGhostPreview(enrollGhost, enrollPhraseInput.value, enrollInput.value);
     updateHygieneLine(enrollHygiene, enrollTracker);
   }
 
@@ -337,6 +363,7 @@
 
   function onVerifyLiveUpdate() {
     if (!profile) return;
+    renderGhostPreview(verifyGhost, profile.passphrase, verifyInput.value);
     const timestamps = verifyTracker.getTimestamps();
     if (timestamps.length >= 2) {
       const liveIntervals = Engine.getIntervals(timestamps);
@@ -350,6 +377,10 @@
     } else {
       renderCadenceBars(profile.expected, null, null);
     }
+  }
+
+  function onEnrollLiveUpdate() {
+    renderGhostPreview(enrollGhost, enrollPhraseInput.value, enrollInput.value);
   }
 
   function handleEnrollSubmit(event) {
@@ -430,6 +461,7 @@
 
     verifyInput.value = '';
     verifyTracker.reset();
+    renderGhostPreview(verifyGhost, profile.passphrase, '');
     updateHygieneLine(verifyHygiene, verifyTracker);
     verifyInput.focus();
   }
@@ -486,8 +518,9 @@
     }
     attemptHistory = Storage.loadHistory();
 
-    attachHygieneHandlers(enrollInput, enrollTracker, enrollHygiene);
+    attachHygieneHandlers(enrollInput, enrollTracker, enrollHygiene, onEnrollLiveUpdate);
     attachHygieneHandlers(verifyInput, verifyTracker, verifyHygiene, onVerifyLiveUpdate);
+    enrollPhraseInput.addEventListener('input', onEnrollLiveUpdate);
 
     enrollForm.addEventListener('submit', handleEnrollSubmit);
     verifyForm.addEventListener('submit', handleVerifySubmit);

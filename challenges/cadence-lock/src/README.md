@@ -2,16 +2,19 @@
 
 A zero-dependency Vanilla HTML, CSS, and JavaScript keystroke-dynamics authenticator using the High Resolution Time API (`performance.now()`). It enrolls a user's typing rhythm across 3 consecutive repetitions, verifies live attempts against a configurable tolerance slider, blocks clipboard pastes/drops, displays expected vs. actual cadence bars per key pair, and ships **both** optional bonuses (**Normalized Rhythm Mode** and **Last-5 Attempt History**).
 
-Styled as a **Swiss Chronograph Vault** — midnight horology navy (`#192338`), dial slate cards (`#222F4A`), brushed brass indicators (`#E6BE73`), emerald unlock (`#4DD6A5`), and crimson denial (`#FF827A`).
+Styled as a **Cozy Light Mist** typing studio — soft mist gray (`#ECECEA`), warm ivory rounded cards (`#FAF9F6`), dashed pebble wells (`#F3F2EE` / `#84857E`), charcoal ink (`#2E2F2C`), offline-safe cute rounded typography (`Arial Rounded MT Bold` & `Century Gothic`, zero CDN fonts), plus gentle sage unlock (`#2A7254` / `#E6F3EC`), honey expected bars (`#7A5612` / `#F8F1DC`), and rose denial (`#B03A52` / `#FBECEF`).
 
-![CadenceLock unlocked verdict with live paste-blocked banner, matching emerald cadence bars, and Attempt History](docs/screenshots/enrolled-cadence.png)
+![CadenceLock cozy light enrollment screen mid-typing with live ghost preview and paste-blocked banner](docs/screenshots/enroll-cozy.png)
 
-![CadenceLock denied verdict in Strict ms mode on a 2x slower attempt showing coral drift bars and 2 logged attempts](docs/screenshots/denied-history.png)
+![CadenceLock unlocked verdict with matching sage cadence bars and Attempt History](docs/screenshots/enrolled-cadence.png)
+
+![CadenceLock denied verdict in Strict ms mode on a 2x slower attempt showing rose drift bars and 2 logged attempts](docs/screenshots/denied-history.png)
 
 ## Features
 - **3-Repetition Enrollment (`js/engine.js`, `js/storage.js`):** Averages inter-key flight times across 3 consecutive passphrase entries using `performance.now()` and saves the validated profile to `localStorage` (`cadencelock.v1.profile`).
 - **Strict Input Hygiene:** Blocks `paste`, `drop`, and `beforeinput` (`insertFromPaste` / `insertFromDrop`) on both enrollment and verification inputs; ignores `event.repeat`, modifier/non-printable keys, and IME composition frames; keeps timestamps synchronized across `Backspace`, `Delete`, selection deletes, and autofill resync.
-- **Live Visual Cadence Bar:** Paired hollow brass Expected bars vs. filled emerald/crimson Actual bars per character transition (`t→e`, `e→m`, ...).
+- **Live Visual Cadence Bar:** Paired hollow honey Expected bars vs. filled sage/rose Actual bars per character transition (`t→e`, `e→m`, ...).
+- **Live Ghost Character Preview (`renderGhostPreview` in `js/app.js`):** Renders typed/mismatched/active caret characters using pure `createElement('span')` and `textContent` (zero `innerHTML`) inside the rounded typing well.
 - **Configurable Tolerance Slider (Live Re-score):** Adjusting the slider (`±10%` to `±80%`, default `±35%`) dynamically moves `threshold = 100 - tolerance` and immediately re-evaluates the latest attempt.
 - **Bonus #9 — Scoring Mode Toggle:** Switch live between **Strict ms** (raw millisecond differences) and **Normalized** (relative proportion ratios, canceling overall typing speed while preserving rhythm).
 - **Bonus #10 — Attempt History (Last 5):** Persists the last 5 unlock attempts (`timestamp`, `mode`, `score%`, `threshold%`, `verdict`) in `localStorage` (`cadencelock.v1.history`).
@@ -56,7 +59,7 @@ What **changes** when you drag the tolerance slider (`10%`–`80%`, default `35%
 - At `±50%` tolerance (`threshold = 50%`): `50.0 >= 50` → **`UNLOCKED`**.
 - At `±60%` tolerance (`threshold = 40%`): `50.0 >= 40` → **`UNLOCKED`**.
 
-Dragging the slider calls `updateTolerance()` → `evaluateAttempt(false)` (`js/app.js`), flipping the verdict banner and per-pair emerald/coral bar coloring live without adding a duplicate entry to Attempt History.
+Dragging the slider calls `updateTolerance()` → `evaluateAttempt(false)` (`js/app.js`), flipping the verdict banner and per-pair sage/rose bar coloring live without adding a duplicate entry to Attempt History.
 
 ## Running Locally & Tests
 Open `index.html` directly in any browser (works cleanly over `file://`), or serve `src/` over localhost.
