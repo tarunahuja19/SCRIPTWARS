@@ -11,23 +11,27 @@
   'use strict';
 
   const PALETTE = Object.freeze({
-    paper: '#F4F1EA',
-    vellum: '#FAF8F3',
-    gridMinor: '#E6E1D6',
-    gridMajor: '#D6CFC0',
-    ruleUi: '#7A7467',
-    solidWall: '#6B6558',
-    ink: '#17191C',
-    inkMuted: '#51565E',
-    inkSoft: '#606469',
-    portal: '#006E8C',
-    portalGlow: '#0086A8',
-    sphere: '#B82E22',
-    sphereHighlight: '#DE5A4C',
-    sphereDark: '#861E15',
-    ok: '#1F6E4A',
-    warn: '#8F5800',
-    bad: '#A62121'
+    // Sunlit Stadium Pitch & Frosted Cloud-White HUD
+    paper: '#3E8E4C',
+    pitchDark: '#357E42',
+    pitchLine: 'rgba(255, 253, 246, 0.56)',
+    vellum: '#FAFDF9',
+    gridMinor: 'rgba(255, 253, 246, 0.08)',
+    gridMajor: 'rgba(255, 253, 246, 0.22)',
+    ruleUi: '#4C6E58',
+    solidWall: 'rgba(255, 253, 246, 0.78)',
+    ink: '#182B20',
+    inkMuted: '#3D5A47',
+    inkSoft: '#46614F',
+    portal: '#1B5E38',
+    portalGlow: '#FFFDF5',
+    sphere: '#F5B82E',
+    sphereHighlight: '#FFD060',
+    sphereDark: '#E0A31B',
+    goldInk: '#1A281D',
+    ok: '#1D6E42',
+    warn: '#8A5300',
+    bad: '#A22929'
   });
 
   return Object.freeze({
@@ -67,7 +71,7 @@
     GRID_MAJOR_PX: 120,
     RULER_STEP_PX: 240,
     TRAIL_LENGTH: 10,
-    RIPPLE_DURATION_MS: 280,
+    RIPPLE_DURATION_MS: 520,
     MAX_DPR: 2,
 
     EDGES: Object.freeze(['left', 'right', 'top', 'bottom']),

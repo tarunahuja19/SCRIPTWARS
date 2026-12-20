@@ -1,12 +1,12 @@
-# PortalTab — Cross-Window Optical Bench
+# PortalTab — Cross-Window Football Pitch
 
 A zero-dependency Vanilla HTML, CSS, and JavaScript physics sandbox where a sphere travels seamlessly across separate browser windows placed side-by-side (and vertically stacked or in 3+ window meshes) using the `BroadcastChannel` API.
 
-Styled as a light **Calibrated Optical Bench** — warm cotton drafting paper (`#F4F1EA`), screen-locked `24px`/`120px` coordinate grid lines that align across window bezels, machined teal portal apertures (`#006E8C`/`#0086A8`), and a ceramic vermilion sphere (`#B82E22`/`#861E15`).
+Styled as a **Sunlit Stadium Football Pitch** — alternating desktop-locked mowed turf stripes (`#3E8E4C` / `#357E42`) that align physically across browser windows, crisp painted chalk touchlines & penalty boxes, a **white halfway-line portal seam** where side-by-side windows unite two semicircles into **one complete center circle** (`LINK · <id>` horizontal capsule, zero harsh neon blue bar), a **spinning classic soccer football** whose panel angle stays synced across windows using desktop coordinates, **chalk/turf edge-impact burst animations** (double shockwave rings, gold wall flash, fluttering green grass blades, puffing white chalk dust, and squash-and-stretch rebound), rounded frosted Cloud-White HUD pills, and a Trophy Gold `Reset / Spawn Ball` button. When the football is active in a peer window, the empty pitch stays completely clean (zero `"Ball is active in peer window"` clutter).
 
-![Solo drafting bench](docs/screenshots/solo-bench.png)
+![Side-by-side PortalTab windows united into one sunlit football stadium pitch with matching halfway center circle and spinning soccer football](docs/screenshots/portal-dual.png)
 
-![Two side-by-side browser windows with 80px vertical offset and 16px bezel gap](docs/screenshots/dual-window-portal.png)
+![Football bouncing off the top touchline with double chalk-gold shockwave rings, turf blade spray, edge flash, and squash-and-stretch](docs/screenshots/football-bounce.png)
 
 ![Calibration minimap popover](docs/screenshots/calibration-inspector.png)
 

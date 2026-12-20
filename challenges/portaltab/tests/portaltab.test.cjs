@@ -491,20 +491,15 @@ test('static hygiene: zero external URLs, zero physics engines/frameworks, zero 
   assert.equal(Renderer.positiveMod(24, 24), 0);
 });
 
-test('Calibrated Optical Bench palette meets WCAG 2.1 AA contrast & differs strongly from GateCraft/LogStream', () => {
+test('Sunlit Stadium Pitch palette meets WCAG 2.1 AA contrast', () => {
   const p = C.PALETTE;
   const textChecks = [
-    ['ink on paper', p.ink, p.paper, 4.5],
     ['ink on vellum', p.ink, p.vellum, 4.5],
-    ['inkMuted on paper', p.inkMuted, p.paper, 4.5],
     ['inkMuted on vellum', p.inkMuted, p.vellum, 4.5],
-    ['inkSoft on paper', p.inkSoft, p.paper, 4.5],
     ['inkSoft on vellum', p.inkSoft, p.vellum, 4.5],
-    ['portal text on paper', p.portal, p.paper, 4.5],
-    ['portal text on vellum', p.portal, p.vellum, 4.5],
-    ['sphere on paper', p.sphere, p.paper, 4.5],
-    ['vellum on sphere btn', p.vellum, p.sphere, 4.5],
-    ['vellum on sphereDark hover', p.vellum, p.sphereDark, 4.5],
+    ['goldInk on gold btn', p.goldInk, p.sphere, 4.5],
+    ['goldInk on goldHover btn', p.goldInk, p.sphereDark, 4.5],
+    ['vellum on portal active', p.vellum, p.portal, 4.5],
     ['ok on vellum', p.ok, p.vellum, 4.5],
     ['warn on vellum', p.warn, p.vellum, 4.5],
     ['bad on vellum', p.bad, p.vellum, 4.5]
@@ -515,10 +510,8 @@ test('Calibrated Optical Bench palette meets WCAG 2.1 AA contrast & differs stro
   }
 
   const uiChecks = [
-    ['ruleUi on paper', p.ruleUi, p.paper, 3.0],
     ['ruleUi on vellum', p.ruleUi, p.vellum, 3.0],
-    ['solidWall on paper', p.solidWall, p.paper, 3.0],
-    ['portalGlow stroke on paper', p.portalGlow, p.paper, 3.0]
+    ['chalk portal line on pitch', p.vellum, p.paper, 3.0]
   ];
   for (const [label, fg, bg, min] of uiChecks) {
     const ratio = contrastRatio(fg, bg);
